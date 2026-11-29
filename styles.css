@@ -1996,3 +1996,55 @@ header.site .logo .wordmark small { color: var(--green-deep, #0f4a2e); font-weig
 .logo-badge.logo-badge-wide { width: 150px; height: 64px; padding: 6px 10px; }
 .logo-badge.logo-badge-wide img { object-fit: contain; transform: none; }
 @media (max-width: 600px) { .logo-badge { width: 72px; height: 72px; left: 12px; bottom: 12px; } .logo-badge.logo-badge-wide { width: 132px; height: 56px; } }
+
+/* Spam trap fields: never shown or announced */
+.hp { display: none !important; }
+
+
+/* ==========================================================================
+   LAUNCH POLISH (Nov 2026): runway crop, Selected work hover
+   ========================================================================== */
+/* AW Clothiers runway photos: keep the headwraps in frame */
+.wi-img.wi-pair img { object-position: 50% 8%; }
+
+/* Selected work: a gentle zoom and an arrow beside the studio name on hover */
+.work-item .wi-img { overflow: hidden; }
+.work-item .wi-img img { transition: transform .9s var(--ease-out, ease); }
+.work-item:hover .wi-img img, .work-item:focus-visible .wi-img img { transform: scale(1.02); }
+.work-item .wi-by::after { content: " →"; display: inline-block; margin-left: 4px; opacity: 0; transform: translateX(-6px); transition: opacity .35s var(--ease-out, ease), transform .35s var(--ease-out, ease); }
+.work-item:hover .wi-by::after, .work-item:focus-visible .wi-by::after { opacity: 1; transform: none; }
+.work-item:hover .wi-by { color: var(--green); }
+@media (prefers-reduced-motion: reduce) { .work-item:hover .wi-img img { transform: none; } .work-item .wi-by::after { transition: none; } }
+
+/* ==========================================================================
+   WARM CHARCOAL (Nov 2026): softer blacks, clearer studio names, crisper navbar
+   ========================================================================== */
+:root { --black: #1a1a18; --ink: #1a1a18; --byline: #3f3d37; }
+
+/* Selected work: studio names step up in contrast but stay below the titles */
+.wi-by { color: var(--byline); font-weight: 500; }
+
+/* Navbar: about 90% warm-white with a hairline, so links stay crisp over photos */
+header.site, header.site.is-scrolled { background: rgba(247, 245, 238, .9); -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px); border-bottom: 1px solid rgba(26, 26, 24, .08); }
+header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
+
+/* ==========================================================================
+   VISUAL RHYTHM (Nov 2026): tonal section tints and a forest-green footer.
+   Only tones of the existing palette.
+   ========================================================================== */
+:root {
+  --stone: #f2efe9;                 /* warm stone tint */
+  --sage: #eaece4;                  /* forest green at ~6% over the warm off-white */
+  --on-forest: #f7f5ee;             /* warm off-white text on forest green */
+  --on-forest-muted: rgba(247, 245, 238, .78);
+  --forest-line: rgba(247, 245, 238, .18);
+}
+
+/* Tinted mid-page sections */
+.selected-work { background: var(--stone); }
+.why-join { background: var(--sage); }
+.why-join .benefits li, .why-join .benefits { border-color: rgba(26, 26, 24, .14); }
+.why-join .tp-list a { background: var(--on-forest); }
+/* Curved bands sit straight onto the section above, with no strip of page colour between */
+.why-join + .newsletter.curve-top, .happening + .districts.curve-top { margin-top: 0; }
+

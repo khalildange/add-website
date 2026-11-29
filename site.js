@@ -12,7 +12,8 @@ window.SITE = {
 
   // Your WhatsApp number in international format, digits only (e.g. '2348012345678').
   // PLACEHOLDER: replace before launch.
-  whatsapp: '2340000000000',
+  // Left empty until ADD's number is confirmed: WhatsApp buttons stay hidden.
+  whatsapp: '',
 
   // Link to your WhatsApp Channel (from WhatsApp > Updates > Channels > Share). Leave '' to hide.
   whatsappChannel: '',
@@ -22,11 +23,11 @@ window.SITE = {
 };
 
 /* ---------- Events (events page, homepage and ADD page) ----------
-   From the founding plan's road to Q1 2027. Exact dates and venues to be confirmed. */
+   No fixed dates yet: ADD launches in 2027 and Abuja Creates follows from late 2027. */
 /* ---------- One sector per quarter ----------
    3 or 4 times a year (once a quarter) one sector (pillar) is in focus.
    Keep 4 rows for four a year, or delete one for three. Fill in `sector` with a pillar key
-   (architecture, fashion, objects, craft, art, media) once the order is decided.
+   (architecture, interiors, art, fashion, objects, craft, media) once the order is decided.
    Leave it '' to show "Sector to be announced". */
 window.SECTOR_QUARTERS = [
   { q: 'Q1', year: 2027, sector: '' },
@@ -34,14 +35,12 @@ window.SECTOR_QUARTERS = [
   { q: 'Q3', year: 2027, sector: '' },
   { q: 'Q4', year: 2027, sector: '' },
 ];
-window.SECTOR_NAMES = { architecture: 'Architecture & Interiors', fashion: 'Fashion & Textiles', objects: 'Furniture & Objects', craft: 'Craft & Heritage', art: 'Art & Galleries', media: 'Media & Experience' };
+window.SECTOR_NAMES = { architecture: 'Architecture', interiors: 'Interiors', art: 'Art & Galleries', fashion: 'Fashion & Textiles', objects: 'Furniture & Objects', craft: 'Craft & Heritage', media: 'Media & Experience' };
 
 // An event with `tba: true` shows its month and "To be announced", with no RSVP.
 window.EVENTS = [
-  { id: 'jan-2027', big: 'Jan', small: '2027', title: 'To be announced', tba: true },
-  { id: 'feb-2027', big: 'Feb', small: '2027', title: 'To be announced', tba: true },
-  { id: 'mar-2027', big: 'Mar', small: '2027', title: 'To be announced', tba: true },
-  { id: 'late-2027', big: 'Late', small: '2027', title: 'To be announced', tba: true }
+  { id: 'launch-2027', big: '2027', small: 'Launch', title: 'ADD launches in 2027', tba: true },
+  { id: 'abuja-creates', big: 'Late', small: '2027', title: 'Abuja Creates, our annual festival', tba: true }
 ];
 
 /* ==========================================================================
@@ -240,7 +239,7 @@ window.EVENTS = [
     el.innerHTML = EVENTS.slice(0, +el.dataset.events || EVENTS.length).map(e => `
       <div class="event"><time>${e.big}<small>${e.small}</small></time>
         <div><h3>${e.title}</h3></div>
-        ${e.tba ? '<span class="ec-tba">Details soon</span>' : `<a class="btn" href="events.html#${e.id}">${e.id === 'ndd-week' ? 'Register interest' : 'RSVP'}</a>`}</div>`).join('');
+        ${e.tba ? '<span class="ec-tba">Details soon</span>' : `<a class="btn" href="events.html#${e.id}">${e.id === 'abuja-creates' ? 'Register interest' : 'RSVP'}</a>`}</div>`).join('');
   });
 
   /* ---------- Event cards: <div class="event-cards" data-event-cards="4"> ---------- */
@@ -254,7 +253,7 @@ window.EVENTS = [
       <a class="event-card" href="events.html#${e.id}">
         <span class="ec-date"><b>${e.big}</b><small>${e.small}</small></span>
         <h3>${e.title}</h3>
-        <span class="ec-go">${e.id === 'ndd-week' ? 'Register interest' : 'RSVP'} <i aria-hidden="true">↗</i></span>
+        <span class="ec-go">${e.id === 'abuja-creates' ? 'Register interest' : 'RSVP'} <i aria-hidden="true">↗</i></span>
       </a>`).join('');
   });
 
@@ -263,7 +262,7 @@ window.EVENTS = [
     const used = new Set(SECTOR_QUARTERS.map(x => x.sector).filter(Boolean));
     el.innerHTML = SECTOR_QUARTERS.map((x, i) => `
       <div class="sq${x.sector ? '' : ' tba'}${i === 0 ? ' first' : ''}">
-        <span class="sq-when"><b>${x.q}</b> ${x.year}</span>
+        <span class="sq-when"><b>${x.q}</b></span>
         <span class="sq-sector">${x.sector ? SECTOR_NAMES[x.sector] : 'Sector to be announced'}</span>
       </div>`).join('') + `
       <p class="sq-rotation"><span>In the rotation</span>${Object.entries(SECTOR_NAMES).map(([k, v]) => `<a class="${used.has(k) ? 'on' : ''}" href="directory.html?cat=${k}">${v}</a>`).join('')}</p>`;

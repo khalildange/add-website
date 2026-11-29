@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://khalildange.github.io/add-website/sitemap.xml
+Disallow: /

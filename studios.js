@@ -1,20 +1,22 @@
 // Member listings shared by the directory, The District, the homepage and profiles.
 window.DD = {
-  // The six ADD pillars (from the founding plan). Directory, Abuja page and homepage all use these.
+  // The seven ADD pillars, in their official order. Directory, Abuja page and homepage all use these.
   CATS: {
-    architecture: 'Architecture & Interiors',
+    architecture: 'Architecture',
+    interiors: 'Interiors',
+    art: 'Art & Galleries',
     fashion: 'Fashion & Textiles',
     objects: 'Furniture & Objects',
     craft: 'Craft & Heritage',
-    art: 'Art & Galleries',
     media: 'Media & Experience'
   },
   CAT_INFO: {
-    architecture: 'Architecture firms, interior designers, landscape, lighting and finishing specialists',
+    architecture: 'Architecture firms, landscape architects and urban designers',
+    interiors: 'Interior designers, lighting and finishing specialists, and fit-out firms: the main specifiers of members\' work',
     fashion: 'Fashion houses, modest fashion, accessories, scarves, textile designers and weavers',
     objects: 'Furniture makers, product designers, ceramicists, metalworkers and lighting makers',
     craft: 'Traditional artisans and craft guilds: dyers, brass and glass workers, leatherworkers and carvers',
-    art: 'Painters, sculptors, mixed-media and textile artists; galleries, art spaces and curators; printmakers, fabricators and art foundries; and art advisors. The pillar connects artists with the architects and interior designers who commission and specify art for hotels, offices and homes. Collectors join as Friends of ADD.',
+    art: 'Painters, sculptors, mixed-media and textile artists; galleries and curators; printmakers and fabricators; and art advisors. The pillar connects artists with the architects and interior designers who commission and specify art for hotels, offices and homes. Collectors join as Friends of ADD.',
     media: 'Editorial, photography, film, branding and social media studios, and event producers'
   },
   // Membership tiers. Only patron and maker show a badge on cards.
@@ -24,10 +26,11 @@ window.DD = {
   STUDIOS: [
     // Only add details the member has confirmed. Optional: tier, area, blurb, tags,
     // logo (image path), logoBg (the logo's background colour), logoWide (true for a wide wordmark).
-    // ---- Architecture & Interiors ----
+    // ---- Architecture (By Ngogo also works in interiors; Architecture is its primary pillar) ----
     { name: 'Phantom Grey Dynamic Ltd.', cat: 'architecture', discipline: 'Architecture & building consultancy', city: 'Abuja', art: 'p-concrete', logo: 'img/members/phantom-grey-dynamic-ltd-wide.jpg', logoBg: '#efeeea', logoWide: true, blurb: 'A building consultancy offering architecture, consultancy, training and retreats.', tags: ['Architecture', 'Consultancy', 'Training', 'Retreats'] },
-    { name: 'Studio ATÓR', cat: 'architecture', discipline: 'Interior design', city: 'Abuja', art: 'p-breeze', logo: 'img/members/studio-ator.jpg', logoBg: '#a5a195', blurb: 'An interior design studio curating spaces with intention.', tags: ['Interior design'] },
     { name: 'By Ngogo', cat: 'architecture', discipline: 'Biophilic architecture & photography', city: 'Abuja', art: 'p-sun', logo: 'img/members/by-ngogo.jpg', logoBg: '#ece7e4', blurb: 'Biophilic architecture and light-and-shadow photography: a blend of architecture and photography.', tags: ['Biophilic architecture', 'Landscape design', 'Architectural photography', 'Interior photography'] },
+    // ---- Interiors ----
+    { name: 'Studio ATÓR', cat: 'interiors', discipline: 'Interior design', city: 'Abuja', art: 'p-breeze', logo: 'img/members/studio-ator.jpg', logoBg: '#a5a195', blurb: 'An interior design studio curating spaces with intention.', tags: ['Interior design'] },
     // ---- Fashion & Textiles ----
     { name: 'House of Arya', cat: 'fashion', city: 'Abuja', art: 'p-indigo-dye', logo: 'img/members/house-of-arya.jpg', logoBg: '#000', blurb: 'Ready-to-wear, bespoke tailoring and made-to-measure clothing.', tags: ['Ready to wear', 'Bespoke tailoring', 'Made to measure'] },
     { name: 'AW Clothiers', cat: 'fashion', discipline: 'Embroidery & tailoring', city: 'Abuja', area: 'Gwarinpa', art: 'p-asooke', logo: 'img/members/aw-clothiers.jpg', logoBg: '#f7f4e5', blurb: 'High-end embroidered ready-to-wear, made in Nigeria. Experts in embroidery, sequin beading and tailoring.', tags: ['Embroidery', 'Sequin beading', 'Tailoring', 'Ready to wear'] },
@@ -58,7 +61,7 @@ DD.DETAILS = {
       ['img/members/phantom-grey/ambiiflora-lounge.jpg', 'Ambiiflora, lounge', 'Dcs3bprjLFn'],
       ['img/members/phantom-grey/ambiiflora-bed1.jpg', 'Ambiiflora, bedroom', 'Dcs3bprjLFn'],
     ] },
-  'aw-clothiers': { founded: 2016, instagram: 'aw.clothiers', galleryShape: 'portrait',
+  'aw-clothiers': { founded: 2016, instagram: 'aw.clothiers', galleryShape: 'portrait', cover: 'img/members/aw-clothiers/runway-2.jpg',
     address: 'No 16, Joseph Waku Street, off First Avenue, Gwarinpa, Abuja',
     // Garment and detail shots, plus two AI-generated runway images from their Instagram
     gallery: [
@@ -69,7 +72,7 @@ DD.DETAILS = {
       ['img/members/aw-clothiers/fringe-flower-embroidery.jpg', 'Fringed flower embroidery', 'Dfw6eveozul'],
       ['img/members/aw-clothiers/embroidery-detail.jpg', 'Embroidery detail', 'Df7hBNCBPNd'],
     ] },
-  'by-ngogo': { instagram: 'by_ngogo',
+  'by-ngogo': { instagram: 'by_ngogo', cover: 'img/members/by-ngogo/ambiiflora-lounge.jpg',
     gallery: [
       ['img/members/by-ngogo/emirs-palace-bida.jpg', "The Emir's Palace, Bida, Niger State", 'Dd1TN1GDvVl'],
       ['img/members/by-ngogo/garden-retreat.jpg', 'Garden retreat: rattan, wood and greenery', 'C-7sndWATcS'],
@@ -102,9 +105,16 @@ DD.place = s => [s.area, s.city].filter(Boolean).join(', ');
 DD.pic = (s, shape) => s.logo
   ? `<div class="art ${shape} logo-tile${s.logoWide ? ' logo-wide' : ''}" style="background:${DD.esc(s.logoBg || '#fff')}"><img src="${DD.esc(s.logo)}" alt="${DD.esc(s.name)} logo" loading="lazy"></div>`
   : `<div class="art ${shape} ${s.art} zoom" data-caption="${DD.esc(DD.place(s))}"></div>`;
-DD.card = s => `
+// Cover photo for a member: `cover` in DD.DETAILS, otherwise the first gallery image. None = logo tile.
+DD.cover = s => { const d = DD.DETAILS[s.slug] || {}; return d.cover || (d.gallery && d.gallery[0] && d.gallery[0][0]) || ''; };
+// A project photo with the member's logo as a small corner badge (falls back to the logo tile)
+DD.coverPic = s => DD.cover(s)
+  ? `<div class="art square cover-tile"><img src="${DD.esc(DD.cover(s))}" alt="" loading="lazy">${s.logo ? `<span class="logo-badge${s.logoWide ? ' logo-badge-wide' : ''}" style="background:${DD.esc(s.logoBg || '#fff')}"><img src="${DD.esc(s.logo)}" alt="" loading="lazy"></span>` : ''}</div>`
+  : DD.pic(s, 'square');
+// DD.card(s) shows the logo; DD.card(s, true) shows a project photo with a logo badge.
+DD.card = (s, withCover) => `
   <article class="studio">
-    <a class="frame" href="${DD.url(s)}" tabindex="-1" aria-hidden="true">${DD.pic(s, 'square')}</a>
+    <a class="frame" href="${DD.url(s)}" tabindex="-1" aria-hidden="true">${withCover === true ? DD.coverPic(s) : DD.pic(s, 'square')}</a>
     <div class="studio-body">
       <div class="meta"><b>${DD.esc(s.discipline || DD.CATS[s.cat])}</b>${s.tier && s.tier !== 'studio' ? `<span class="badge ${s.tier}">${DD.TIERS[s.tier]}</span>` : ''}</div>
       <h3><a href="${DD.url(s)}">${DD.esc(s.name)}</a></h3>
@@ -121,6 +131,7 @@ DD.rank = s => ({ patron: 2, studio: 1, maker: 1 })[s.tier] || 0;
    to a member in DD.DETAILS and they appear on the Projects page, the homepage and the profile. */
 DD.SCOPE = {
   architecture: ['Concept design', 'Technical design', 'Site supervision'],
+  interiors: ['Concept design', 'Space planning', 'Finishes'],
   fashion: ['Design', 'Sampling', 'Production'],
   objects: ['Design', 'Prototyping', 'Making'],
   craft: ['Materials', 'Hand production', 'Finishing'],

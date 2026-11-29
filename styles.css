@@ -436,7 +436,7 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 
 
 /* ==========================================================================
-   NDD brand + founding-plan sections
+   ADD brand + founding-plan sections
    ========================================================================== */
 .topbar { background: var(--green); }
 .districts { background: var(--green); }
@@ -914,7 +914,7 @@ a:hover .zoom { transform: scale(1.012); }
 
 /* ==========================================================================
    REFERENCE PASS (Nov 2026)
-   Ideas taken from destination and design-district sites, rebuilt for NDD:
+   Ideas taken from destination and design-district sites, rebuilt for ADD:
    full-bleed hero, "where to start" tiles, pillar tabs, event cards,
    numbered ways to join, soft curved section edges, rounder imagery.
    ========================================================================== */
@@ -954,7 +954,7 @@ a:hover .zoom { transform: scale(1.012); }
 .st-go { position: absolute; right: 20px; bottom: 20px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.7); display: grid; place-items: center; transition: background .3s, color .3s; }
 .start-tile:hover .st-go, .start-tile:focus-visible .st-go { background: #fff; color: var(--ink); }
 
-/* Who's in NDD: pillar tabs */
+/* Who's in ADD: pillar tabs */
 .pillar-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 28px; scrollbar-width: thin; }
 .pillar-tabs button { flex: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
 .pillar-tabs button:hover { border-color: var(--ink); }
@@ -982,7 +982,7 @@ a:hover .zoom { transform: scale(1.012); }
 .ec-go i { font-style: normal; transition: transform .3s; }
 .event-card:hover .ec-go i { transform: translate(2px, -2px); }
 
-/* Ways to be part of NDD */
+/* Ways to be part of ADD */
 .offer-list { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 var(--gutter); counter-reset: none; }
 .offer-list a { display: grid; gap: 10px; align-content: start; height: 100%; padding: 22px 0 8px; border-top: 1px solid var(--ink); }
 .offer-list .n { font-size: 12px; letter-spacing: .16em; color: var(--clay-text); }
@@ -1886,3 +1886,113 @@ header.site .wrap { transition: padding .4s var(--ease-out); }
 .pv-formats p { font-size: 15px; color: var(--ink-2, #4a4a4a); }
 @media (max-width: 960px) { .programme-preview { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .pv-formats { grid-template-columns: 1fr; gap: 22px; } }
+
+
+/* ==========================================================================
+   CHANGE LIST (Nov 2026): members at launch, paired runway images, consent
+   ========================================================================== */
+/* Who's in ADD: announced at launch */
+.members-soon { display: grid; justify-items: start; gap: 18px; padding: clamp(24px, 4vw, 48px); background: var(--surface, #fff); border: 1px solid var(--line); border-radius: 18px; }
+.members-soon .eyebrow { color: var(--green); }
+.ms-title { font-family: var(--display); font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -.02em; max-width: 22ch; }
+.ms-pillars { list-style: none; margin: 4px 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; counter-reset: p; }
+.ms-pillars li { counter-increment: p; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
+.ms-pillars li::before { content: counter(p); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--yellow); color: var(--black); font-size: 12px; font-weight: 600; }
+
+/* Selected work: a card with two images side by side */
+.wi-img.wi-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.wi-img.wi-pair img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; min-width: 0; }
+/* Five pieces: the last row splits evenly */
+@media (min-width: 761px) {
+  .work-editorial .work-item:nth-child(4):nth-last-child(2), .work-editorial .work-item:nth-child(5):last-child { grid-column: span 3; }
+}
+
+/* Forms: consent and privacy notice */
+.enquiry .check.consent { align-items: flex-start; }
+.privacy-note { font-size: 13px; color: var(--muted, #5b5b5b); }
+
+/* About: two differentiators side by side */
+.about-cols h3 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; letter-spacing: -.01em; margin-bottom: 10px; color: inherit; }
+.districts .about-cols h3 { color: var(--yellow); }
+
+/* Who's in ADD: member cards as a slider */
+.pp-members.slider { align-items: stretch; }
+.pp-members.slider > .studio { display: grid; grid-template-rows: auto 1fr; gap: 14px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; transition: border-color .3s; }
+.pp-members.slider > .studio:hover { border-color: var(--line-strong); }
+.pp-members.slider .frame .art, .pp-members.slider .frame .logo-tile { aspect-ratio: 4 / 3; }
+.pp-members.slider > .studio .tags li:nth-child(n+4) { display: none; }
+
+
+/* ==========================================================================
+   REFINEMENTS (Nov 2026): cover photos, open pillars, warmer ticker, card edges
+   ========================================================================== */
+:root { --marigold: #ecae2e; --line-card: #d8cebb; --card-shadow: 0 18px 34px -22px rgba(74, 52, 24, .38); }
+
+/* Ticker: warmer marigold, about 20% slimmer */
+.ticker { background: var(--marigold); }
+.ticker-track { padding: 13px 0; }
+
+/* Cards: a slightly deeper edge and a warm lift on hover */
+.studio, .pp-members.slider > .studio, .pp-members.masonry > .studio, .programme-preview, .pp-open { border-color: var(--line-card); }
+.pp-members.slider > .studio, .pp-members.masonry > .studio { transition: border-color .3s, box-shadow .35s var(--ease-out, ease), transform .35s var(--ease-out, ease); }
+.pp-members.slider > .studio:hover, .pp-members.masonry > .studio:hover { border-color: #c4b89f; box-shadow: var(--card-shadow); }
+.logo-tile { box-shadow: inset 0 0 0 1px rgba(60, 45, 25, .08); }
+
+/* Member cards: project photo with the logo as a corner badge */
+.cover-tile { position: relative; overflow: hidden; border-radius: inherit; background: var(--paper-2); }
+.cover-tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.pp-members .frame .cover-tile { aspect-ratio: 4 / 3; }
+.logo-badge { position: absolute; left: 12px; bottom: 12px; width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; padding: 6px; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 255, 255, .6); }
+.logo-badge img { width: 100%; height: 100%; object-fit: contain; }
+.studio:hover .cover-tile > img { transform: scale(1.03); transition: transform 1.2s var(--ease-out, ease); }
+
+/* Member slider: cards fade at the edge they scroll under, so nothing looks cut off */
+.pp-members.slider { --fs: 0px; --fe: 0px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fs), #000 calc(100% - var(--fe)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--fs), #000 calc(100% - var(--fe)), transparent 100%); }
+.pp-members.slider.fade-start { --fs: 36px; }
+.pp-members.slider.fade-end { --fe: 36px; }
+.pp-members.slider > .studio { scroll-snap-align: start; }
+.pp-members.slider { scroll-padding-left: 0; }
+
+/* Pillar tabs: open pillars read as an invitation, with a short "Open" badge and a green dot */
+.pillar-tabs button.is-open { border-color: rgba(22, 99, 63, .45); color: var(--green-deep, #0f4a2e); background: rgba(22, 99, 63, .05); }
+.pillar-tabs button.is-open:hover { border-color: var(--green); background: rgba(22, 99, 63, .09); }
+.pillar-tabs button .pt-n.pt-open { display: inline-flex; align-items: center; gap: 5px; background: rgba(22, 99, 63, .12); color: var(--green-deep, #0f4a2e); font-weight: 600; }
+.pillar-tabs button .pt-n.pt-open::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.pillar-tabs button.is-open[aria-selected="true"] { color: #fff; }
+.pillar-tabs button.is-open[aria-selected="true"] .pt-n.pt-open { background: var(--yellow); color: var(--black); }
+.pillar-tabs button.is-open[aria-selected="true"] .pt-n.pt-open::before { background: var(--green); }
+
+
+/* ==========================================================================
+   POLISH (Nov 2026): tier preview, founders' quote, ticker edge, brand sub-label
+   ========================================================================== */
+/* Why join: the four tiers at a glance */
+.tier-preview { display: grid; gap: 14px; margin-top: clamp(28px, 4vw, 44px); padding-top: 24px; border-top: 1px solid var(--line-card, var(--line)); }
+.tp-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); font-weight: 600; }
+.tp-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tp-list a { display: grid; gap: 2px; height: 100%; padding: 12px 14px; border: 1px solid var(--line-card, var(--line)); border-radius: 12px; background: var(--surface); text-decoration: none; color: var(--ink); transition: border-color .3s, box-shadow .35s; }
+.tp-list a:hover { border-color: var(--green); box-shadow: var(--card-shadow, none); }
+.tp-list b { font-weight: 600; font-size: 15px; }
+.tp-list span { font-size: 13px; color: var(--muted, #5b5b5b); line-height: 1.35; }
+.tp-compare { justify-self: start; }
+@media (max-width: 960px) { .tp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .tp-list { grid-template-columns: 1fr; } }
+
+/* Founded in Abuja: pull-quote */
+.founders-quote { margin: 28px 0 0; padding-left: 18px; border-left: 3px solid var(--yellow); max-width: 34ch; }
+.founders-quote blockquote { margin: 0; font-family: "Instrument Serif", serif; font-style: italic; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; color: var(--ink); }
+.founders-quote figcaption { margin-top: 12px; font-size: 13px; letter-spacing: .02em; color: var(--muted, #5b5b5b); }
+.founders-photo { display: block; width: 100%; max-width: 360px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; margin-top: 24px; }
+
+/* Ticker: a soft hairline underneath instead of a hard black rule */
+.ticker { border-bottom-color: rgba(17, 17, 17, .12); }
+
+/* Header: the "Abuja Design District" sub-label reads clearly */
+header.site .logo .wordmark small { color: var(--green-deep, #0f4a2e); font-weight: 600; }
+
+/* Logo badges on member cards: bigger, with the mark filling the badge */
+.logo-badge { width: 84px; height: 84px; left: 14px; bottom: 14px; padding: 0; border-radius: 14px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 10px 22px -8px rgba(0, 0, 0, .45); }
+.logo-badge img { object-fit: cover; transform: scale(1.18); }
+.logo-badge.logo-badge-wide { width: 150px; height: 64px; padding: 6px 10px; }
+.logo-badge.logo-badge-wide img { object-fit: contain; transform: none; }
+@media (max-width: 600px) { .logo-badge { width: 72px; height: 72px; left: 12px; bottom: 12px; } .logo-badge.logo-badge-wide { width: 132px; height: 56px; } }

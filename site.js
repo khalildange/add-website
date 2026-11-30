@@ -365,3 +365,37 @@ window.EVENTS = [
   };
   window.addEventListener('load', () => reveal());
 })();
+
+/* ---------- Make every "ADD" in the visible text stand out ----------
+   Wraps each standalone ADD (also "ADD's") in <span class="add-mark">. Skips the logo wordmark,
+   form fields, scripts and anything already marked. Watches for text the page adds later
+   (member cards, pillar panels, search results, form messages). */
+(() => {
+  const RE = /\bADD\b/g;
+  const SKIP = 'script, style, noscript, textarea, option, title, svg, .wordmark, .add-mark, [contenteditable]';
+  const mark = root => {
+    if (!root || (root.nodeType === 1 && root.closest(SKIP))) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (RE.lastIndex = 0, RE.test(n.nodeValue) && !(n.parentElement && n.parentElement.closest(SKIP)))
+        ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      const frag = document.createDocumentFragment();
+      n.nodeValue.split(/(\bADD\b)/).forEach(part => {
+        if (part === 'ADD') { const s = document.createElement('span'); s.className = 'add-mark'; s.textContent = 'ADD'; frag.appendChild(s); }
+        else if (part) frag.appendChild(document.createTextNode(part));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  };
+  const start = () => {
+    mark(document.body);
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+      if (n.nodeType === 1) mark(n);
+      else if (n.nodeType === 3 && n.parentElement) mark(n.parentElement);
+    }))).observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

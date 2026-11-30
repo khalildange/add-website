@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="home-extras.css">
 </head>
 <body>
 
@@ -46,13 +47,11 @@
         <li><a class="nav-link" href="about.html">About</a></li>
       </ul>
       <div class="nav-mobile-extra">
-        <a class="btn solid" href="list.html">Register founding interest</a>
         <a class="btn" href="contact.html">Contact</a>
       </div>
     </nav>
     <div class="header-actions">
       <a class="btn ghost" href="contact.html">Contact</a>
-      <a class="btn solid" href="list.html">Register founding interest</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
     </div>
   </div>
@@ -87,7 +86,7 @@
     </div>
   </section>
 
-  <section class="section selected-work" id="work">
+  <section class="section selected-work curve-top" id="work">
     <div class="wrap">
       <div class="section-head"><h2>Selected <em>work</em></h2><a href="directory.html">All members →</a></div>
       <div class="work-strip work-editorial">
@@ -132,9 +131,7 @@
         <div class="pv-intro">
           <p class="eyebrow">2027 programme preview</p>
           <h3>The first ADD calendar lands in <em>2027.</em></h3>
-          <p>Dates and the first sector in focus are being set now. These are the formats to expect.</p>
-          <a class="btn solid" href="#newsletter" data-notify>Get notified when dates are announced <span aria-hidden="true">→</span></a>
-        </div>
+          <p>Dates and the first sector in focus are being set now. These are the formats to expect.</p>        </div>
         <ul class="pv-formats">
           <li><span class="pv-n">01</span><span class="pv-when">Roughly once a quarter</span><h4>Sector in Focus</h4><p>Each quarter, the calendar puts one of the seven pillars in the spotlight.</p></li>
           <li><span class="pv-n">02</span><span class="pv-when">Launching in 2027</span><h4>Open Studios</h4><p>A trail through member studios and showrooms, with a printed and digital map.</p></li>
@@ -144,14 +141,24 @@
     </div>
   </section>
 
-  <section class="section districts curve-top">
+  <section class="section districts dx-grow curve-top" id="how-add-grows">
     <div class="wrap">
-      <div class="section-head"><h2>A district <em>without walls</em></h2><span class="eyebrow" style="color:inherit">How ADD grows</span></div>
-      <p class="lede on-dark-lede">ADD starts as a curated network of members and programmes. It grows toward a physical home once the community has proved itself, with each stage earning the next.</p>
-      <ol class="stages">
-        <li class="now"><span class="stage-when">In progress</span><h3>1. Founding Network</h3><p>A curated group of founding members, the ADD brand, and a calendar of events hosted in member studios and partner venues.</p></li>
-        <li><span class="stage-when">2027</span><h3>2. Launch and Pilot District</h3><p>The public launch, then the Open Studios trail, Salons, a pop-up showroom and the first Abuja Creates, our annual festival.</p></li>
-        <li><span class="stage-when">2029 onward</span><h3>3. Home and Network</h3><p>A physical home for ADD, with a showroom, material library and event space, plus partner districts in other cities under a shared network.</p></li>
+      <div class="dx-top">
+        <div class="dx-intro">
+          <p class="dx-eyebrow">How ADD grows</p>
+          <h2>A district <em>without walls</em></h2>
+          <p class="dx-lede">ADD starts as a curated network of members and programmes across Abuja. It grows toward a physical home once the community has proved itself, with each stage earning the next.</p>
+        </div>
+        <dl class="dx-stats">
+          <div><dt>Design pillars</dt><dd data-count="pillars">7</dd></div>
+          <div><dt>Founding members so far</dt><dd data-count="members">7</dd></div>
+          <div><dt>Stages of growth</dt><dd data-count="3">3</dd></div>
+        </dl>
+      </div>
+      <ol class="dx-timeline" aria-label="Stages of growth">
+        <li class="now"><span class="dx-dot" aria-hidden="true"></span><span class="dx-when">In progress</span><h3>Founding Network</h3><p>A curated group of founding members, the ADD brand, and a calendar of events hosted in member studios and partner venues.</p></li>
+        <li><span class="dx-dot" aria-hidden="true"></span><span class="dx-when">2027</span><h3>Launch and Pilot District</h3><p>The public launch, then the Open Studios trail, Salons, a pop-up showroom and the first Abuja Creates, our annual festival.</p></li>
+        <li><span class="dx-dot" aria-hidden="true"></span><span class="dx-when">2029 onward</span><h3>Home and Network</h3><p>A physical home for ADD, with a showroom, material library and event space, plus partner districts in other cities under a shared network.</p></li>
       </ol>
     </div>
   </section>
@@ -165,11 +172,6 @@
         <li><span class="b-n">03</span><h3>Be in the room</h3><p>Open Studios participation, member rates for exhibitions and pop-ups, and early Abuja Creates access.</p></li>
         <li><span class="b-n">04</span><h3>Work across pillars</h3><p>Architects, fashion houses, makers and artists in one network, with mentorship pairing for emerging makers.</p></li>
       </ol>
-      <div class="tier-preview">
-        <p class="tp-label">Four ways to join</p>
-        <ul class="tp-list"><li><a href="membership.html#find-your-tier"><b>Founding Patron</b><span>Established firms and brands</span></a></li><li><a href="membership.html#find-your-tier"><b>Studio Member</b><span>Practising firms, studios and brands</span></a></li><li><a href="membership.html#find-your-tier"><b>Maker / Emerging</b><span>Artisans, young designers and graduates</span></a></li><li><a href="membership.html#find-your-tier"><b>Friend of ADD</b><span>Clients, collectors and design lovers</span></a></li></ul>
-        <a class="linkish tp-compare" href="membership.html">Compare the four tiers →</a>
-      </div>
     </div>
   </section>
 
@@ -209,6 +211,7 @@
 <script src="site.js"></script>
 
 <script src="studios.js"></script>
+<script src="home-extras.js" defer></script>
 <script>
   const art = { architecture: 'p-concrete', interiors: 'p-sun', fashion: 'p-indigo-dye', objects: 'p-asooke', craft: 'p-palm', art: 'p-laterite', media: 'p-breeze' };
   // Who each pillar is for (from DD.CAT_INFO), shown on pillars that have no members yet.
@@ -240,13 +243,21 @@
   };
   const byCat = k => k === 'featured' ? featured() : sorted(DD.STUDIOS.filter(s => s.cat === k));
   const label = k => k === 'featured' ? 'Featured' : DD.CATS[k];
+  // Pillar intro image: a member's cover photo where there is one, otherwise the pattern art
+  const photo = (k, members) => {
+    const lead = { architecture: 'phantom-grey-dynamic-ltd' }; // whose photo best represents the pillar
+    const m = members.find(s => s.slug === lead[k] && DD.cover(s)) || members.find(s => DD.cover(s));
+    return m
+      ? `<figure class="pp-photo"><img src="${DD.esc(DD.cover(m))}" alt="Work by ${DD.esc(m.name)}" loading="lazy" decoding="async"><figcaption><a href="${DD.esc(DD.url(m))}">${DD.esc(m.name)}</a></figcaption></figure>`
+      : `<div class="art wide ${art[k]}"></div>`;
+  };
   tabs.innerHTML = keys.map((k, i) => { const n = byCat(k).length; return `<button type="button" role="tab" id="tab-${k}" aria-controls="panel-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"${n ? '' : ' class="is-open"'}>${label(k)} <span class="pt-n${n ? '' : ' pt-open'}">${n ? n : 'Open'}</span>${n ? '' : '<span class="sr-only"> (founding spots open)</span>'}${n ? `<span class="sr-only">${n === 1 ? ' member' : ' members'}</span>` : ''}</button>`; }).join('');
   panels.innerHTML = keys.map((k, i) => {
     const members = byCat(k);
     return `<div class="pillar-panel" role="tabpanel" id="panel-${k}" aria-labelledby="tab-${k}" tabindex="0"${i ? ' hidden' : ''}>
       ${k === 'featured'
         ? `<div class="pp-intro"><span class="n">Across the pillars</span><h3>A first look</h3><p>A few of our members, from architecture and interiors to fashion. Use the tabs to see everyone in a pillar.</p></div>`
-        : `<div class="pp-intro"><div class="art wide ${art[k]}"></div><span class="n">0${Object.keys(DD.CATS).indexOf(k) + 1}</span><h3>${DD.CATS[k]}</h3><p>${DD.CAT_INFO[k]}</p>${members.length ? `<a class="btn" href="directory.html?cat=${k}">All ${DD.esc(DD.CATS[k])} members</a>` : ''}</div>`}
+        : `<div class="pp-intro">${photo(k, members)}<span class="n">0${Object.keys(DD.CATS).indexOf(k) + 1}</span><h3>${DD.CATS[k]}</h3><p>${DD.CAT_INFO[k]}</p>${members.length ? `<a class="btn" href="directory.html?cat=${k}">All ${DD.esc(DD.CATS[k])} members</a>` : ''}</div>`}
       ${members.length ? `<div class="studio-grid pp-members${k === 'featured' ? ' pp-featured' : ''}">${members.map(s => DD.card(s, true)).join('')}</div>` : `<div class="pp-open">
         <p class="eyebrow clay">Founding spots open</p>
         <p class="pp-open-title">Claim a founding spot in ${DD.esc(DD.CATS[k])}.</p>
@@ -280,15 +291,6 @@
       e.preventDefault(); const n = btns[t]; select(n); n.focus();
     });
   });
-
-  // ---- "Get notified" scrolls to the signup and puts the cursor in the email field ----
-  document.querySelectorAll('[data-notify]').forEach(a => a.addEventListener('click', e => {
-    const f = document.getElementById('email');
-    if (!f) return;
-    e.preventDefault();
-    document.getElementById('newsletter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    setTimeout(() => f.focus({ preventScroll: true }), 600);
-  }));
 </script>
 </body>
 </html>

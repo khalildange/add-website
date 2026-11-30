@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&text=AD&display=swap");
 :root {
   --paper: #f3eee5;
   --paper-2: #e9e2d5;
@@ -1967,16 +1968,6 @@ header.site .wrap { transition: padding .4s var(--ease-out); }
    POLISH (Nov 2026): tier preview, founders' quote, ticker edge, brand sub-label
    ========================================================================== */
 /* Why join: the four tiers at a glance */
-.tier-preview { display: grid; gap: 14px; margin-top: clamp(28px, 4vw, 44px); padding-top: 24px; border-top: 1px solid var(--line-card, var(--line)); }
-.tp-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); font-weight: 600; }
-.tp-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.tp-list a { display: grid; gap: 2px; height: 100%; padding: 12px 14px; border: 1px solid var(--line-card, var(--line)); border-radius: 12px; background: var(--surface); text-decoration: none; color: var(--ink); transition: border-color .3s, box-shadow .35s; }
-.tp-list a:hover { border-color: var(--green); box-shadow: var(--card-shadow, none); }
-.tp-list b { font-weight: 600; font-size: 15px; }
-.tp-list span { font-size: 13px; color: var(--muted, #5b5b5b); line-height: 1.35; }
-.tp-compare { justify-self: start; }
-@media (max-width: 960px) { .tp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 420px) { .tp-list { grid-template-columns: 1fr; } }
 
 /* Founded in Abuja: pull-quote */
 .founders-quote { margin: 28px 0 0; padding-left: 18px; border-left: 3px solid var(--yellow); max-width: 34ch; }
@@ -2044,7 +2035,96 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
 .selected-work { background: var(--stone); }
 .why-join { background: var(--sage); }
 .why-join .benefits li, .why-join .benefits { border-color: rgba(26, 26, 24, .14); }
-.why-join .tp-list a { background: var(--on-forest); }
 /* Curved bands sit straight onto the section above, with no strip of page colour between */
 .why-join + .newsletter.curve-top, .happening + .districts.curve-top { margin-top: 0; }
 
+
+/* ---------- Faint Adire pattern on the dark bands ----------
+   The pattern sits in the background itself (not a ::before), so .curve-top's wavy edge keeps working. */
+:root {
+  --obsidian: #0e100f;
+  --adire-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23F7F5F0' stroke-opacity='.06' stroke-width='1.4'%3E%3Ccircle cx='48' cy='48' r='18'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Cpath d='M48 0v20M48 76v20M0 48h20M76 48h20'/%3E%3Cpath d='M6 6l14 14M90 6L76 20M6 90l14-14M90 90L76 76' stroke-dasharray='2 4'/%3E%3C/g%3E%3Cg fill='%23F7F5F0' fill-opacity='.06'%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='96' r='3'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* Every coloured area keeps its own colour; only the pattern is added on top.
+   Dark areas get the pale pattern, light/colour areas the dark-ink one. */
+:root { --adire-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%231A1A18' stroke-opacity='.07' stroke-width='1.4'%3E%3Ccircle cx='48' cy='48' r='18'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Cpath d='M48 0v20M48 76v20M0 48h20M76 48h20'/%3E%3Cpath d='M6 6l14 14M90 6L76 20M6 90l14-14M90 90L76 76' stroke-dasharray='2 4'/%3E%3C/g%3E%3Cg fill='%231A1A18' fill-opacity='.07'%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='96' r='3'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3C/g%3E%3C/svg%3E"); }
+.districts, .member-band, .tier.tier-patron, .sq.first {
+  background-image: var(--adire-faint); background-size: 96px 96px; background-repeat: repeat;
+}
+.newsletter, .ticker, .happening, .why-join, .page-head, .fit-box {
+  background-image: var(--adire-ink); background-size: 96px 96px; background-repeat: repeat;
+}
+.selected-work { background: var(--adire-faint) 0 0 / 96px 96px repeat, var(--obsidian); }
+/* The wavy top edges stay plain (solid band colour, no pattern) */
+.curve-top::before { background-image: none; }
+
+/* ---------- "ADD" in its own typeface wherever it appears (spans added by site.js) ----------
+   Only the font changes: colour and background follow the surrounding text.
+   Playfair Display is loaded (just the letters A and D) by the @import at the top of this file. */
+.add-mark {
+  font-family: "Playfair Display", var(--serif), Georgia, serif; font-style: normal; font-weight: 800;
+  font-size: 1em; letter-spacing: .02em; line-height: 1; white-space: nowrap;
+}
+
+/* ---------- "A district without walls": dark editorial layout (intro + stats, then a dotted timeline) ---------- */
+.dx-grow {
+  --dx-gold: #c8a253; --dx-gold-line: rgba(200, 162, 83, .5); --dx-text: rgba(247, 245, 238, .72);
+  background-color: var(--obsidian); color: var(--paper);
+  padding-block: clamp(64px, 8vw, 120px);
+}
+.dx-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.dx-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--dx-gold); margin-bottom: 18px; }
+.dx-grow h2 { color: var(--paper); margin-bottom: 22px; font-size: clamp(38px, 4.4vw, 76px); }
+@media (min-width: 1000px) { .dx-grow h2 { white-space: nowrap; } }
+.dx-grow h2 em { color: var(--paper); }
+.dx-lede { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6; color: var(--dx-text); max-width: 46ch; }
+
+.dx-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid var(--dx-gold-line); padding-top: clamp(24px, 3vw, 40px); margin: 0; }
+.dx-stats > div { display: flex; flex-direction: column; gap: 14px; }
+.dx-stats dd { order: -1; margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(56px, 7vw, 108px); line-height: .85; letter-spacing: -.04em; color: var(--paper); font-variant-numeric: tabular-nums; }
+.dx-stats dt { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(247, 245, 238, .78); line-height: 1.5; }
+
+.dx-timeline { list-style: none; margin: clamp(56px, 8vw, 112px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); position: relative; }
+.dx-timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 1px; background: var(--dx-gold-line); }
+.dx-timeline li { position: relative; display: grid; gap: 12px; align-content: start; padding-top: 44px; }
+.dx-dot { position: absolute; top: 4px; left: 0; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--dx-gold); background: var(--obsidian); }
+.dx-timeline li.now .dx-dot { top: 1px; width: 19px; height: 19px; background: var(--dx-gold); border-color: var(--dx-gold); box-shadow: 0 0 0 8px rgba(200, 162, 83, .18); }
+.dx-when { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--dx-gold); }
+.dx-timeline h3 { font-size: clamp(24px, 2.3vw, 34px); color: var(--paper); letter-spacing: -.015em; }
+.dx-timeline p { color: var(--dx-text); font-size: 15.5px; line-height: 1.65; max-width: 40ch; }
+
+@media (max-width: 900px) {
+  .dx-top { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  /* Timeline turns vertical: the line runs down the left with each dot beside its stage */
+  .dx-timeline { grid-template-columns: 1fr; gap: 36px; padding-left: 34px; }
+  .dx-timeline::before { left: 9px; right: auto; top: 10px; bottom: 10px; width: 1px; height: auto; }
+  .dx-timeline li { padding-top: 0; }
+  .dx-dot { left: -31px; top: 2px; }
+  .dx-timeline li.now .dx-dot { left: -34px; top: -1px; }
+}
+@media (max-width: 520px) {
+  .dx-stats { gap: 12px; }
+  .dx-stats dt { font-size: 10.5px; letter-spacing: .1em; }
+}
+
+/* Section header used by dark bands on inner pages: gold label + heading, optional link on the right */
+.dx-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(40px, 6vw, 80px); }
+.dx-head h2 { margin-bottom: 0; }
+.dx-head > a { color: var(--paper); font-size: 14px; border-bottom: 1px solid var(--dx-gold-line); padding-bottom: 2px; white-space: nowrap; }
+.dx-head > a:hover { color: var(--dx-gold); border-color: var(--dx-gold); }
+.dx-grow .dx-timeline.dx-tl-top { margin-top: 0; }
+.dx-timeline.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dx-timeline.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .dx-timeline.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; } .dx-timeline.cols-4::before { display: none; } }
+/* Programme list on a dark band: gold numbers and thin gold dividers */
+.dx-grow .district-list { border-top: 1px solid var(--dx-gold-line); }
+.dx-grow .district-list li { border-color: var(--dx-gold-line) !important; }
+.dx-grow .district-list .n, .dx-grow .district-list .count { color: var(--dx-gold) !important; }
+.dx-grow .district-list .tag { color: var(--dx-text) !important; }
+.dx-grow .district-list li a:hover .name { color: var(--dx-gold); }
+@media (max-width: 760px) {
+  .dx-timeline.cols-2, .dx-timeline.cols-4 { grid-template-columns: 1fr; row-gap: 36px; }
+  .dx-timeline.cols-4::before { display: block; }
+}

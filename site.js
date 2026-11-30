@@ -182,7 +182,13 @@ window.EVENTS = [
     nav.querySelector('[data-back]').addEventListener('click', () => move(-1));
     form.addEventListener('stepschange', () => go(i));
     go(0);
-    return { reset: () => go(0) };
+    return {
+      reset: () => go(0),
+      // True when no later step is left to fill in (the submit button is showing)
+      onLast: () => steps.slice(i + 1).every(s => !visible(s)),
+      // Pressing Enter on an earlier step: check this step, then move on instead of sending
+      advance: () => { if (validate(steps[i])) move(1); }
+    };
   };
 
   /* ---------- Forms: <form data-form data-subject="..." [data-to="..."]> with a [data-status] element ---------- */
@@ -191,7 +197,8 @@ window.EVENTS = [
     form.dataset.wired = '1';
     form.noValidate = true;
     const steps = setupSteps(form);
-    const status = form.querySelector('[data-status]');
+    // The message line can sit inside the form or right next to it (as on the newsletter bands)
+    const status = form.querySelector('[data-status]') || form.parentElement?.querySelector(':scope > [data-status]');
     const say = (msg, ok) => { if (status) { status.textContent = msg; status.className = 'form-status ' + (ok ? 'ok' : 'err'); } };
 
     // Validate a field when the visitor leaves it, then live as they fix it.
@@ -202,6 +209,7 @@ window.EVENTS = [
     form.addEventListener('submit', async ev => {
       ev.preventDefault();
       if (form.querySelector('[name=_gotcha]')?.value) return; // spam trap
+      if (steps && !steps.onLast()) { steps.advance(); return; } // not on the last step yet
       if (!validate(form)) { say('Please check the highlighted fields.', false); return; }
       const data = new FormData(form);
       data.delete('_gotcha');

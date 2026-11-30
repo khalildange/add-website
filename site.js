@@ -312,10 +312,20 @@ window.EVENTS = [
   };
 
   /* ---------- Hero video: a still frame for reduced motion; pause when off screen to save battery ---------- */
+  // The clip only starts downloading once the rest of the page has loaded, so the first view appears faster.
+  // Visitors with reduced motion or a data-saver setting just keep the still poster.
   $$('.hero-video').forEach(v => {
     if (reduceMotion) { v.autoplay = false; v.pause(); return; }
-    v.playbackRate = 0.8;
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) v.play().catch(() => {}); else v.pause(); })).observe(v);
+    if (navigator.connection && navigator.connection.saveData) return;
+    const start = () => {
+      $$('source[data-src]', v).forEach(s => { s.src = s.dataset.src; s.removeAttribute('data-src'); });
+      v.load();
+      v.playbackRate = 0.8;
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) v.play().catch(() => {}); else v.pause(); })).observe(v);
+      else v.play().catch(() => {});
+    };
+    if (document.readyState === 'complete') setTimeout(start, 200);
+    else window.addEventListener('load', () => setTimeout(start, 200), { once: true });
   });
 
   /* ---------- Motion: hero entrance, gentle parallax, reveals for headings and images ---------- */

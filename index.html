@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#f3eee5">
 <meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&amp;text=AD&amp;display=swap">
 <link rel="canonical" href="https://khalildange.github.io/add-website/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ADD · Abuja Design District">
@@ -29,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero/abuja-aerial.webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="home-extras.css">
 </head>
@@ -60,13 +62,13 @@
 <main id="main">
   <section class="hero-xl">
     <!-- Hero photo slot. To add a photo, put it inside this div, e.g.
-         <img src="img/hero.jpg" alt="Describe the photo" width="2400" height="1350" fetchpriority="high">
+         <img src="img/hero.webp" alt="Describe the photo" width="2400" height="1350" fetchpriority="high">
          and add a credit: <p class="hero-credit">Photo: Name</p> after the div. -->
     <div class="hero-xl-media hero-slot hero-video-wrap">
-      <!-- Silent clip (no sound track). Phones get a smaller file; the still poster shows until it plays, or instead of it. -->
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="img/hero/abuja-aerial.jpg" aria-hidden="true">
-        <source src="img/hero/abuja-aerial-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
-        <source src="img/hero/abuja-aerial.mp4" type="video/mp4">
+      <!-- Silent clip (no sound track). Phones get a smaller file. The still poster shows first; site.js starts the clip only after the page has loaded (and never for reduced motion or data saver). -->
+      <video class="hero-video" muted loop playsinline preload="none" poster="img/hero/abuja-aerial.webp" aria-hidden="true">
+        <source data-src="img/hero/abuja-aerial-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
+        <source data-src="img/hero/abuja-aerial.mp4" type="video/mp4">
       </video>
     </div>
     <div class="hero-xl-inner wrap">
@@ -91,31 +93,31 @@
       <div class="section-head"><h2>Selected <em>work</em></h2><a href="directory.html">All members →</a></div>
       <div class="work-strip work-editorial">
         <a class="work-item" href="studio.html?s=by-ngogo">
-          <span class="wi-img"><img src="img/members/by-ngogo/emirs-palace-bida.jpg" alt="The Emir's Palace, Bida, photographed by By Ngogo" width="1080" height="1440" loading="lazy" decoding="async"></span>
+          <span class="wi-img"><img src="img/members/by-ngogo/emirs-palace-bida.webp" alt="The Emir's Palace, Bida, photographed by By Ngogo" width="1080" height="1440" loading="lazy" decoding="async"></span>
           <span class="wi-meta"><b>01</b> Architecture</span>
           <span class="wi-title">The Emir's Palace, Bida</span>
           <span class="wi-by">By Ngogo</span>
         </a>
         <a class="work-item" href="studio.html?s=phantom-grey-dynamic-ltd">
-          <span class="wi-img"><img src="img/members/phantom-grey/meethaq-hotel.jpg" alt="Meethaq Hotel design image by Phantom Grey" width="720" height="500" loading="lazy" decoding="async"></span>
+          <span class="wi-img"><img src="img/members/phantom-grey/meethaq-hotel.webp" alt="Meethaq Hotel design image by Phantom Grey" width="720" height="500" loading="lazy" decoding="async"></span>
           <span class="wi-meta"><b>02</b> Architecture</span>
           <span class="wi-title">Meethaq Hotel</span>
           <span class="wi-by">Phantom Grey Dynamic Ltd</span>
         </a>
         <a class="work-item" href="studio.html?s=studio-ator">
-          <span class="wi-img"><img src="img/members/studio-ator/living-room.jpg" alt="Panelled living room in soft neutrals, with curved cream sofas and a sculptural pendant light, by Studio ATÓR" width="1600" height="844" loading="lazy" decoding="async"></span>
+          <span class="wi-img"><img src="img/members/studio-ator/living-room.webp" alt="Panelled living room in soft neutrals, with curved cream sofas and a sculptural pendant light, by Studio ATÓR" width="1600" height="844" loading="lazy" decoding="async"></span>
           <span class="wi-meta"><b>03</b> Interiors</span>
           <span class="wi-title">Living room</span>
           <span class="wi-by">Studio ATÓR</span>
         </a>
         <a class="work-item" href="studio.html?s=by-ngogo">
-          <span class="wi-img"><img src="img/members/by-ngogo/garden-retreat.jpg" alt="Garden retreat with rattan, wood and greenery by By Ngogo" width="940" height="560" loading="lazy" decoding="async"></span>
+          <span class="wi-img"><img src="img/members/by-ngogo/garden-retreat.webp" alt="Garden retreat with rattan, wood and greenery by By Ngogo" width="940" height="560" loading="lazy" decoding="async"></span>
           <span class="wi-meta"><b>04</b> Interiors &amp; landscape</span>
           <span class="wi-title">Garden retreat</span>
           <span class="wi-by">By Ngogo</span>
         </a>
         <a class="work-item" href="studio.html?s=aw-clothiers">
-          <span class="wi-img wi-pair"><img src="img/members/aw-clothiers/runway.jpg" alt="AW Clothiers runway look: an ivory kaftan with a copper floral print and swirl embroidery" width="1024" height="1365" loading="lazy" decoding="async"><img src="img/members/aw-clothiers/runway-2.jpg" alt="AW Clothiers runway look: a blue and green leaf-print kaftan with a matching head wrap" width="1024" height="1365" loading="lazy" decoding="async"></span>
+          <span class="wi-img wi-pair"><img src="img/members/aw-clothiers/runway.webp" alt="AW Clothiers runway look: an ivory kaftan with a copper floral print and swirl embroidery" width="1024" height="1365" loading="lazy" decoding="async"><img src="img/members/aw-clothiers/runway-2.webp" alt="AW Clothiers runway look: a blue and green leaf-print kaftan with a matching head wrap" width="1024" height="1365" loading="lazy" decoding="async"></span>
           <span class="wi-meta"><b>05</b> Fashion</span>
           <span class="wi-title">Runway looks</span>
           <span class="wi-by">AW Clothiers</span>

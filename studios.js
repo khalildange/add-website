@@ -27,14 +27,14 @@ window.DD = {
     // Only add details the member has confirmed. Optional: tier, area, blurb, tags,
     // logo (image path), logoBg (the logo's background colour), logoWide (true for a wide wordmark).
     // ---- Architecture (By Ngogo also works in interiors; Architecture is its primary pillar) ----
-    { name: 'Phantom Grey Dynamic Ltd.', cat: 'architecture', discipline: 'Architecture & building consultancy', city: 'Abuja', art: 'p-concrete', logo: 'img/members/phantom-grey-dynamic-ltd-wide.jpg', logoBg: '#efeeea', logoWide: true, blurb: 'A building consultancy offering architecture, consultancy, training and retreats.', tags: ['Architecture', 'Consultancy', 'Training', 'Retreats'] },
-    { name: 'By Ngogo', cat: 'architecture', discipline: 'Biophilic architecture & photography', city: 'Abuja', art: 'p-sun', logo: 'img/members/by-ngogo.jpg', logoBg: '#ece7e4', blurb: 'Biophilic architecture and light-and-shadow photography: a blend of architecture and photography.', tags: ['Biophilic architecture', 'Landscape design', 'Architectural photography', 'Interior photography'] },
+    { name: 'Phantom Grey Dynamic Ltd.', cat: 'architecture', discipline: 'Architecture & building consultancy', city: 'Abuja', art: 'p-concrete', logo: 'img/members/phantom-grey-dynamic-ltd-wide.webp', logoBg: '#efeeea', logoWide: true, blurb: 'A building consultancy offering architecture, consultancy, training and retreats.', tags: ['Architecture', 'Consultancy', 'Training', 'Retreats'] },
+    { name: 'By Ngogo', cat: 'architecture', discipline: 'Biophilic architecture & photography', city: 'Abuja', art: 'p-sun', logo: 'img/members/by-ngogo.webp', logoBg: '#ece7e4', blurb: 'Biophilic architecture and light-and-shadow photography: a blend of architecture and photography.', tags: ['Biophilic architecture', 'Landscape design', 'Architectural photography', 'Interior photography'] },
     // ---- Interiors ----
-    { name: 'Studio ATÓR', cat: 'interiors', discipline: 'Interior design', city: 'Abuja', art: 'p-breeze', logo: 'img/members/studio-ator.jpg', logoBg: '#a5a195', blurb: 'An interior design studio curating spaces with intention, from living and dining rooms to kitchens, bedrooms and bathrooms.', tags: ['Interior design', 'Residential interiors', 'Kitchens & bathrooms'] }, // TODO: Studio ATÓR to confirm the longer blurb and the two new tags (taken from their project photos)
+    { name: 'Studio ATÓR', cat: 'interiors', discipline: 'Interior design', city: 'Abuja', art: 'p-breeze', logo: 'img/members/studio-ator.webp', logoBg: '#a5a195', blurb: 'An interior design studio curating spaces with intention, from living and dining rooms to kitchens, bedrooms and bathrooms.', tags: ['Interior design', 'Residential interiors', 'Kitchens & bathrooms'] }, // TODO: Studio ATÓR to confirm the longer blurb and the two new tags (taken from their project photos)
     // ---- Fashion & Textiles ----
-    { name: 'House of Arya', cat: 'fashion', city: 'Abuja', art: 'p-indigo-dye', logo: 'img/members/house-of-arya.jpg', logoBg: '#000', blurb: 'Ready-to-wear, bespoke tailoring and made-to-measure clothing.', tags: ['Ready to wear', 'Bespoke tailoring', 'Made to measure'] },
-    { name: 'AW Clothiers', cat: 'fashion', discipline: 'Embroidery & tailoring', city: 'Abuja', area: 'Gwarinpa', art: 'p-asooke', logo: 'img/members/aw-clothiers.jpg', logoBg: '#f7f4e5', blurb: 'High-end embroidered ready-to-wear, made in Nigeria. Experts in embroidery, sequin beading and tailoring.', tags: ['Embroidery', 'Sequin beading', 'Tailoring', 'Ready to wear'] },
-    { name: 'Shirohige', cat: 'fashion', discipline: 'Bespoke, ready-to-wear & couture', city: 'Abuja', area: 'Gwarinpa', art: 'p-indigo-dye', logo: 'img/members/shirohige.jpg', logoBg: '#ffffff', blurb: 'A Gwarinpa fashion house making bespoke, ready-to-wear and couture pieces for women.', tags: ['Bespoke', 'Ready to wear', 'Couture', 'Kaftans'] },
+    { name: 'House of Arya', cat: 'fashion', city: 'Abuja', art: 'p-indigo-dye', logo: 'img/members/house-of-arya.webp', logoBg: '#000', blurb: 'Ready-to-wear, bespoke tailoring and made-to-measure clothing.', tags: ['Ready to wear', 'Bespoke tailoring', 'Made to measure'] },
+    { name: 'AW Clothiers', cat: 'fashion', discipline: 'Embroidery & tailoring', city: 'Abuja', area: 'Gwarinpa', art: 'p-asooke', logo: 'img/members/aw-clothiers.webp', logoBg: '#f7f4e5', blurb: 'High-end embroidered ready-to-wear, made in Nigeria. Experts in embroidery, sequin beading and tailoring.', tags: ['Embroidery', 'Sequin beading', 'Tailoring', 'Ready to wear'] },
+    { name: 'Shirohige', cat: 'fashion', discipline: 'Bespoke, ready-to-wear & couture', city: 'Abuja', area: 'Gwarinpa', art: 'p-indigo-dye', logo: 'img/members/shirohige.webp', logoBg: '#ffffff', blurb: 'A Gwarinpa fashion house making bespoke, ready-to-wear and couture pieces for women.', tags: ['Bespoke', 'Ready to wear', 'Couture', 'Kaftans'] },
     // ---- Art & Galleries ----
     { name: 'Salim Arts', cat: 'art', city: 'Abuja', art: 'p-palm' },
   ]
@@ -48,48 +48,48 @@ DD.DETAILS = {
   'shirohige': { instagram: 'shirohige_ng', galleryShape: 'portrait',
     address: 'No. 6 Sunday Awoniyi Street, Gwarinpa, Abuja',
     gallery: [
-      ['img/members/shirohige/embroidered-kaftan.jpg', 'Embroidered kaftan', 'Dfk4d1uv7Mg'],
-      ['img/members/shirohige/embellished-set.jpg', 'Embellished set', 'Dfk3AwwBrFw'],
-      ['img/members/shirohige/rust-gown.jpg', 'Rust gown', 'DgLPk9SIJWo'],
-      ['img/members/shirohige/lace-gown.jpg', 'Lace gown', 'DgLIzeoI_cE'],
-      ['img/members/shirohige/print-fitting.jpg', 'Print gown at a fitting', 'Dfk1fWABXvw'],
-      ['img/members/shirohige/print-dress.jpg', 'Print dress', 'DgPV6h-BJE7'],
+      ['img/members/shirohige/embroidered-kaftan.webp', 'Embroidered kaftan', 'Dfk4d1uv7Mg'],
+      ['img/members/shirohige/embellished-set.webp', 'Embellished set', 'Dfk3AwwBrFw'],
+      ['img/members/shirohige/rust-gown.webp', 'Rust gown', 'DgLPk9SIJWo'],
+      ['img/members/shirohige/lace-gown.webp', 'Lace gown', 'DgLIzeoI_cE'],
+      ['img/members/shirohige/print-fitting.webp', 'Print gown at a fitting', 'Dfk1fWABXvw'],
+      ['img/members/shirohige/print-dress.webp', 'Print dress', 'DgPV6h-BJE7'],
     ] },
   'phantom-grey-dynamic-ltd': { founded: 2016, instagram: 'phantomgrey.ng',
     gallery: [
-      ['img/members/phantom-grey/meethaq-hotel.jpg', 'Meethaq Hotel, design image', 'DfhNbLOPjon'],
-      ['img/members/phantom-grey/ambiiflora-lounge.jpg', 'Ambiiflora, lounge', 'Dcs3bprjLFn'],
-      ['img/members/phantom-grey/ambiiflora-bed1.jpg', 'Ambiiflora, bedroom', 'Dcs3bprjLFn'],
+      ['img/members/phantom-grey/meethaq-hotel.webp', 'Meethaq Hotel, design image', 'DfhNbLOPjon'],
+      ['img/members/phantom-grey/ambiiflora-lounge.webp', 'Ambiiflora, lounge', 'Dcs3bprjLFn'],
+      ['img/members/phantom-grey/ambiiflora-bed1.webp', 'Ambiiflora, bedroom', 'Dcs3bprjLFn'],
     ] },
-  'aw-clothiers': { founded: 2016, instagram: 'aw.clothiers', galleryShape: 'portrait', cover: 'img/members/aw-clothiers/runway-2.jpg',
+  'aw-clothiers': { founded: 2016, instagram: 'aw.clothiers', galleryShape: 'portrait', cover: 'img/members/aw-clothiers/runway-2.webp',
     address: 'No 16, Joseph Waku Street, off First Avenue, Gwarinpa, Abuja',
     // Garment and detail shots, plus two AI-generated runway images from their Instagram
     gallery: [
-      ['img/members/aw-clothiers/runway.jpg', 'On the runway', 'DgIwaIuCEIn'],
-      ['img/members/aw-clothiers/runway-2.jpg', 'On the runway', 'DgIuvsbiI_b'],
-      ['img/members/aw-clothiers/embroidered-neckline.jpg', 'Embroidered neckline', 'DgIwq-Xoveq'],
-      ['img/members/aw-clothiers/lace-applique-sleeve.jpg', 'Lace appliqué sleeve', 'DgIvHgJIw3J'],
-      ['img/members/aw-clothiers/fringe-flower-embroidery.jpg', 'Fringed flower embroidery', 'Dfw6eveozul'],
-      ['img/members/aw-clothiers/embroidery-detail.jpg', 'Embroidery detail', 'Df7hBNCBPNd'],
+      ['img/members/aw-clothiers/runway.webp', 'On the runway', 'DgIwaIuCEIn'],
+      ['img/members/aw-clothiers/runway-2.webp', 'On the runway', 'DgIuvsbiI_b'],
+      ['img/members/aw-clothiers/embroidered-neckline.webp', 'Embroidered neckline', 'DgIwq-Xoveq'],
+      ['img/members/aw-clothiers/lace-applique-sleeve.webp', 'Lace appliqué sleeve', 'DgIvHgJIw3J'],
+      ['img/members/aw-clothiers/fringe-flower-embroidery.webp', 'Fringed flower embroidery', 'Dfw6eveozul'],
+      ['img/members/aw-clothiers/embroidery-detail.webp', 'Embroidery detail', 'Df7hBNCBPNd'],
     ] },
-  'by-ngogo': { instagram: 'by_ngogo', cover: 'img/members/by-ngogo/ambiiflora-lounge.jpg',
+  'by-ngogo': { instagram: 'by_ngogo', cover: 'img/members/by-ngogo/ambiiflora-lounge.webp',
     gallery: [
-      ['img/members/by-ngogo/emirs-palace-bida.jpg', "The Emir's Palace, Bida, Niger State", 'Dd1TN1GDvVl'],
-      ['img/members/by-ngogo/garden-retreat.jpg', 'Garden retreat: rattan, wood and greenery', 'C-7sndWATcS'],
-      ['img/members/by-ngogo/ambiiflora-lounge.jpg', 'Ambiiflora Residences, lounge', 'DctBd0djoS8'],
-      ['img/members/by-ngogo/ibn-tulun-mosque.jpg', 'Ibn Tulun Mosque, Cairo', 'DdjMiu6DrNv'],
-      ['img/members/by-ngogo/outdoor-lounge.jpg', 'Outdoor lounge', 'C-7sDyeAwav'],
-      ['img/members/by-ngogo/ambiiflora-bedroom.jpg', 'Ambiiflora Residences, bedroom', 'DctB_ucjhYA'],
+      ['img/members/by-ngogo/emirs-palace-bida.webp', "The Emir's Palace, Bida, Niger State", 'Dd1TN1GDvVl'],
+      ['img/members/by-ngogo/garden-retreat.webp', 'Garden retreat: rattan, wood and greenery', 'C-7sndWATcS'],
+      ['img/members/by-ngogo/ambiiflora-lounge.webp', 'Ambiiflora Residences, lounge', 'DctBd0djoS8'],
+      ['img/members/by-ngogo/ibn-tulun-mosque.webp', 'Ibn Tulun Mosque, Cairo', 'DdjMiu6DrNv'],
+      ['img/members/by-ngogo/outdoor-lounge.webp', 'Outdoor lounge', 'C-7sDyeAwav'],
+      ['img/members/by-ngogo/ambiiflora-bedroom.webp', 'Ambiiflora Residences, bedroom', 'DctB_ucjhYA'],
     ] },
   'studio-ator': { instagram: 'studio.ator',
     // gallery: [image, caption, Instagram post id]
     gallery: [
-      ['img/members/studio-ator/dining-room.jpg', 'Dining room', 'DdRQWysCNHS'],
-      ['img/members/studio-ator/living-room.jpg', 'Living room', 'DcloiXyCJ0Q'],
-      ['img/members/studio-ator/staircase.jpg', 'Staircase and landing', 'DctApIQiFmK'],
-      ['img/members/studio-ator/bedroom.jpg', 'Bedroom', 'DZkiY8mCO8F'],
-      ['img/members/studio-ator/kitchen.jpg', 'Kitchen and dining', 'DWmoz-yCCIP'],
-      ['img/members/studio-ator/vanity.jpg', 'Bathroom vanity', 'DZkgdJLiGaB'],
+      ['img/members/studio-ator/dining-room.webp', 'Dining room', 'DdRQWysCNHS'],
+      ['img/members/studio-ator/living-room.webp', 'Living room', 'DcloiXyCJ0Q'],
+      ['img/members/studio-ator/staircase.webp', 'Staircase and landing', 'DctApIQiFmK'],
+      ['img/members/studio-ator/bedroom.webp', 'Bedroom', 'DZkiY8mCO8F'],
+      ['img/members/studio-ator/kitchen.webp', 'Kitchen and dining', 'DWmoz-yCCIP'],
+      ['img/members/studio-ator/vanity.webp', 'Bathroom vanity', 'DZkgdJLiGaB'],
     ] },
 };
 

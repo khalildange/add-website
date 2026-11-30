@@ -50,3 +50,5 @@
   .selected-work .work-item:has(.wi-pair) { flex-basis: 100%; }
   .selected-work .wi-img.wi-pair { aspect-ratio: 4 / 4.6; }
 }
+/* Sideways swipes stay inside the Selected work row instead of nudging the whole page */
+.selected-work .work-strip { overscroll-behavior-x: contain; }

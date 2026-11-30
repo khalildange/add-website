@@ -19,7 +19,8 @@
   };
 
   /* ---------- Soft reveal ---------- */
-  const targets = $$('main > .section:not(.districts):not(.newsletter) .section-head, main > .section .work-item, .pv-formats li, .dx-stats, .dx-timeline li, .benefits li');
+  // Only things site.js doesn't already animate. Selected work cards stay still (they sit in a swipeable row).
+  const targets = $$('.pv-formats li, .dx-stats, .dx-timeline li');
   targets.forEach(el => el.classList.add('dx-reveal'));
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver(es => es.forEach(e => {

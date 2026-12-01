@@ -2132,3 +2132,17 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
 .slider-dots { gap: 14px; }
 .slider-dots button { position: relative; }
 .slider-dots button::after { content: ""; position: absolute; inset: -12px; }
+
+/* ---------- Keyboard focus: a clear ring on every background ---------- */
+/* Dark and photo areas: a gold ring instead of the green one, which would vanish on dark */
+.hero-xl :focus-visible, .districts :focus-visible, .member-band :focus-visible, .selected-work :focus-visible,
+.tier-patron :focus-visible, .sq.first :focus-visible, .topbar :focus-visible { outline-color: var(--yellow); }
+/* Pillar tabs, slider arrows/dots, nav dropdown links and form fields get a visible ring */
+.pillar-tabs button:focus-visible, .slider-arrows button:focus-visible, .slider-dots button:focus-visible,
+.nav-trigger:focus-visible, .nav-menu a:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.nav-menu a:focus-visible { outline-offset: -2px; }
+.newsletter input:focus-visible, .newsletter button:focus-visible, .newsletter .fn-consent input:focus-visible,
+.news-form input:focus-visible, .news-form button:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+
+/* Buttons space their pieces 8px apart; pull a marked "ADD" back to a normal word space */
+.btn .add-mark { margin-inline: -4px; }

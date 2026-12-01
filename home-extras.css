@@ -52,3 +52,88 @@
 }
 /* Sideways swipes stay inside the Selected work row instead of nudging the whole page */
 .selected-work .work-strip { overscroll-behavior-x: contain; }
+
+/* ================= Conversion upgrades (homepage) ================= */
+
+/* ---- Hero: gold primary CTA beside the understated "Explore the district" link ---- */
+.hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 6px; }
+.btn.hero-cta {
+  background: var(--yellow); border-color: var(--yellow); color: var(--black);
+  font-weight: 600; padding: 14px 24px; min-height: 48px; gap: 10px;
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .55);
+  transition: background-color .25s, border-color .25s, transform .25s, box-shadow .25s;
+}
+.btn.hero-cta:hover { background: #ffd65a; border-color: #ffd65a; color: var(--black); transform: translateY(-1px); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .6); }
+.btn.hero-cta:active { transform: translateY(0); }
+.btn.hero-cta span { transition: transform .25s; }
+.btn.hero-cta:hover span { transform: translateX(3px); }
+.hero-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+
+/* ---- Hero: member-work teaser pill, bottom right (desktop only) ---- */
+.hero-teaser {
+  position: absolute; z-index: 2; right: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); bottom: clamp(28px, 4vw, 52px);
+  display: inline-flex; align-items: center; gap: 14px; padding: 8px 8px 8px 20px;
+  color: var(--paper); font-size: 13px; letter-spacing: .02em;
+  background: rgba(14, 16, 15, .52); border: 1px solid rgba(247, 245, 238, .18); border-radius: 999px;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: border-color .25s, background-color .25s;
+}
+.hero-teaser b { font-weight: 600; color: var(--yellow); }
+.ht-sep { width: 4px; height: 4px; border-radius: 50%; background: rgba(247, 245, 238, .5); }
+.ht-go { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: rgba(244, 196, 48, .14); color: var(--yellow); font-weight: 600; transition: background-color .25s, color .25s; }
+.hero-teaser:hover { border-color: rgba(244, 196, 48, .6); background: rgba(14, 16, 15, .66); }
+.hero-teaser:hover .ht-go { background: var(--yellow); color: var(--black); }
+@media (max-width: 1100px) { .hero-teaser { display: none; } }
+
+/* Sections the hero links scroll to land below the sticky header */
+#whos-in, #work { scroll-margin-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---- Pillar tabs: the selected "Open" tab keeps a readable dark fill ---- */
+.pillar-tabs button.is-open[aria-selected="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+/* Phones: one smooth swipeable row of tabs, no wrapping or clipped labels */
+@media (max-width: 760px) {
+  .pillar-tabs { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    scrollbar-width: none; padding: 4px 2px 8px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .pillar-tabs::-webkit-scrollbar { display: none; }
+  .pillar-tabs button { white-space: nowrap; scroll-snap-align: start; min-height: 44px; }
+}
+
+/* ---- "Founding spots open" conversion card for pillars with no members yet ---- */
+.pp-open {
+  gap: 14px; padding: clamp(24px, 3vw, 40px); border: 1px solid rgba(22, 99, 63, .22); border-radius: 16px;
+  background: #fbf9f4; box-shadow: 0 18px 40px -32px rgba(15, 74, 46, .45); position: relative; overflow: hidden;
+}
+.pp-open::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--yellow), var(--green)); }
+.pp-badge {
+  justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(22, 99, 63, .1); color: var(--green-deep, #0f4a2e); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+}
+.pp-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 3px rgba(244, 196, 48, .3); }
+.pp-open .pp-open-title { font-size: clamp(24px, 2.2vw, 30px); }
+.pp-open-lede { color: var(--ink) !important; font-size: 16.5px; line-height: 1.6; max-width: 58ch; }
+.pp-open-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 10px; }
+.pp-open-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--green-deep, #0f4a2e); font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(15, 74, 46, .35); }
+.pp-open-link:hover { text-decoration-color: currentColor; }
+.pp-open-note { font-size: 13px; color: var(--muted); }
+
+/* ---- Why join: closing CTA bar ---- */
+.join-bar {
+  margin-top: clamp(36px, 5vw, 64px); padding: clamp(20px, 2.6vw, 28px) clamp(20px, 3vw, 36px);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px;
+  background: rgba(255, 255, 255, .6); border: 1px solid rgba(26, 26, 24, .12); border-radius: 16px;
+}
+.join-bar-text { font-family: var(--display); font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -.01em; max-width: 34ch; }
+.join-bar .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---- Phones: CTAs stack cleanly with comfortable tap targets ---- */
+@media (max-width: 520px) {
+  .hero-ctas { flex-direction: column; align-items: stretch; gap: 8px; }
+  .btn.hero-cta { width: 100%; justify-content: center; }
+  .hero-link { justify-content: center; }
+  .pp-open-ctas { flex-direction: column; align-items: stretch; }
+  .pp-open-ctas .btn { justify-content: center; }
+  .pp-open-link { justify-content: center; }
+  .join-bar .cta-row { width: 100%; flex-direction: column; }
+  .join-bar .cta-row .btn { width: 100%; justify-content: center; }
+}

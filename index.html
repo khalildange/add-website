@@ -75,8 +75,18 @@
       <p class="eyebrow">Abuja Design District</p>
       <h1>Abuja's home for <em>Nigerian design.</em></h1>
       <p class="hero-xl-lede">A platform showcasing architecture, interiors, art, fashion and product design together, supporting collaboration and connecting creative businesses with opportunities.</p>
-      <div class="cta-row hero-ctas"><a class="hero-link" href="#whos-in">Explore the district <span aria-hidden="true">↓</span></a></div>
+      <div class="cta-row hero-ctas">
+        <a class="btn hero-cta" href="membership.html">Become a founding member <span aria-hidden="true">→</span></a>
+        <a class="hero-link" href="#whos-in">Explore the district <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
+    <!-- Member-work teaser: desktop only (hidden on phones). The count comes from studios.js. -->
+    <a class="hero-teaser" href="#work">
+      <span class="ht-stat"><b data-count="members">7</b> founding members</span>
+      <span class="ht-sep" aria-hidden="true"></span>
+      <span class="ht-stat">Launching 2027</span>
+      <span class="ht-go">See their work <span aria-hidden="true">→</span></span>
+    </a>
   </section>
 
   <div class="ticker" aria-label="The seven pillars of ADD"><div class="ticker-track"><span>Architecture</span><i aria-hidden="true">✦</i><span>Interiors</span><i aria-hidden="true">✦</i><span>Art &amp; Galleries</span><i aria-hidden="true">✦</i><span>Fashion &amp; Textiles</span><i aria-hidden="true">✦</i><span>Furniture &amp; Objects</span><i aria-hidden="true">✦</i><span>Craft &amp; Heritage</span><i aria-hidden="true">✦</i><span>Media &amp; Experience</span><i aria-hidden="true">✦</i><span aria-hidden="true">Architecture</span><i aria-hidden="true">✦</i><span aria-hidden="true">Interiors</span><i aria-hidden="true">✦</i><span aria-hidden="true">Art &amp; Galleries</span><i aria-hidden="true">✦</i><span aria-hidden="true">Fashion &amp; Textiles</span><i aria-hidden="true">✦</i><span aria-hidden="true">Furniture &amp; Objects</span><i aria-hidden="true">✦</i><span aria-hidden="true">Craft &amp; Heritage</span><i aria-hidden="true">✦</i><span aria-hidden="true">Media &amp; Experience</span><i aria-hidden="true">✦</i></div></div>
@@ -174,6 +184,13 @@
         <li><span class="b-n">03</span><h3>Be in the room</h3><p>Open Studios participation, member rates for exhibitions and pop-ups, and early Abuja Creates access.</p></li>
         <li><span class="b-n">04</span><h3>Work across pillars</h3><p>Architects, fashion houses, makers and artists in one network, with mentorship pairing for emerging makers.</p></li>
       </ol>
+      <div class="join-bar">
+        <p class="join-bar-text">Ready to be part of it? Founding membership launches in 2027.</p>
+        <div class="cta-row">
+          <a class="btn solid" href="membership.html">Apply for founding membership <span aria-hidden="true">→</span></a>
+          <a class="btn" href="contact.html?topic=sponsor">Partner with ADD</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -226,11 +243,11 @@
     art: ['Painters', 'Sculptors', 'Mixed-media & textile artists', 'Galleries & curators', 'Printmakers & fabricators', 'Art advisors'],
     media: ['Editorial', 'Photography', 'Film', 'Branding', 'Social media studios', 'Event producers']
   };
-  // Short pitch for pillars that have no members yet
+  // Who ADD is looking for in each pillar that has no members yet (shown on its "Founding spots open" card)
   const pitch = {
-    objects: 'No furniture or object makers have joined yet, so the first ones in will shape this pillar.',
-    craft: 'Heritage craft has no founding members yet: be one of the first artisans and guilds in ADD.',
-    media: 'Media & Experience is still open: be one of the first studios telling the story of Nigerian design.'
+    objects: 'We\'re looking for furniture makers, product designers, ceramicists and metalworkers whose pieces belong in Nigerian homes, hotels and offices. The first makers in will shape this pillar.',
+    craft: 'We\'re looking for dyers, brass and glass workers, leatherworkers, carvers and craft guilds keeping Nigerian techniques alive, ready to work alongside today\'s designers.',
+    media: 'We\'re looking for editorial, photography, film, branding and event studios who can tell the story of Nigerian design as ADD takes shape.'
   };
   const keys = ['featured', ...Object.keys(DD.CATS)];
   const tabs = document.getElementById('pillar-tabs'), panels = document.getElementById('pillar-panels');
@@ -261,12 +278,16 @@
         ? `<div class="pp-intro"><span class="n">Across the pillars</span><h3>A first look</h3><p>A few of our members, from architecture and interiors to fashion. Use the tabs to see everyone in a pillar.</p></div>`
         : `<div class="pp-intro">${photo(k, members)}<span class="n">0${Object.keys(DD.CATS).indexOf(k) + 1}</span><h3>${DD.CATS[k]}</h3><p>${DD.CAT_INFO[k]}</p>${members.length ? `<a class="btn" href="directory.html?cat=${k}">All ${DD.esc(DD.CATS[k])} members</a>` : ''}</div>`}
       ${members.length ? `<div class="studio-grid pp-members${k === 'featured' ? ' pp-featured' : ''}">${members.map(s => DD.card(s, true)).join('')}</div>` : `<div class="pp-open">
-        <p class="eyebrow clay">Founding spots open</p>
+        <p class="pp-badge"><span aria-hidden="true"></span>Founding spots open</p>
         <p class="pp-open-title">Claim a founding spot in ${DD.esc(DD.CATS[k])}.</p>
-        <p>${pitch[k] || ''} Founding membership launches in 2027, and registering interest now commits you to nothing.</p>
+        <p class="pp-open-lede">${pitch[k] || DD.esc(DD.CAT_INFO[k] || '')}</p>
         <p class="pp-who-h">Who it's for</p>
         <ul class="tags">${who[k].map(t => `<li>${t}</li>`).join('')}</ul>
-        <a class="btn solid" href="list.html?pillar=${k}">Register interest <span aria-hidden="true">→</span></a>
+        <div class="cta-row pp-open-ctas">
+          <a class="btn solid" href="membership.html">Become a founding member <span aria-hidden="true">→</span></a>
+          <a class="pp-open-link" href="contact.html?topic=membership">Questions? Talk to us</a>
+        </div>
+        <p class="pp-open-note">Founding membership launches in 2027.</p>
       </div>`}
     </div>`;
   }).join('');

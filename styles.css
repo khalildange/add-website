@@ -2053,7 +2053,7 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
 .newsletter, .ticker, .happening, .why-join, .page-head, .fit-box {
   background-image: var(--adire-ink); background-size: 96px 96px; background-repeat: repeat;
 }
-.selected-work { background: var(--adire-faint) 0 0 / 96px 96px repeat, var(--obsidian); }
+.selected-work { background: var(--stone); } /* light stone band, as before the 30 Nov refresh */
 /* The wavy top edges stay plain (solid band colour, no pattern) */
 .curve-top::before { background-image: none; }
 
@@ -2067,8 +2067,8 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
 
 /* ---------- "A district without walls": dark editorial layout (intro + stats, then a dotted timeline) ---------- */
 .dx-grow {
-  --dx-gold: #c8a253; --dx-gold-line: rgba(200, 162, 83, .5); --dx-text: rgba(247, 245, 238, .72);
-  background-color: var(--obsidian); color: var(--paper);
+  --dx-gold: var(--yellow); --dx-gold-line: rgba(244, 196, 48, .45); --dx-text: rgba(247, 245, 238, .8);
+  background-color: var(--green-deep); color: var(--paper);
   padding-block: clamp(64px, 8vw, 120px);
 }
 .dx-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
@@ -2086,8 +2086,8 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
 .dx-timeline { list-style: none; margin: clamp(56px, 8vw, 112px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); position: relative; }
 .dx-timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 1px; background: var(--dx-gold-line); }
 .dx-timeline li { position: relative; display: grid; gap: 12px; align-content: start; padding-top: 44px; }
-.dx-dot { position: absolute; top: 4px; left: 0; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--dx-gold); background: var(--obsidian); }
-.dx-timeline li.now .dx-dot { top: 1px; width: 19px; height: 19px; background: var(--dx-gold); border-color: var(--dx-gold); box-shadow: 0 0 0 8px rgba(200, 162, 83, .18); }
+.dx-dot { position: absolute; top: 4px; left: 0; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--dx-gold); background: var(--green-deep); }
+.dx-timeline li.now .dx-dot { top: 1px; width: 19px; height: 19px; background: var(--dx-gold); border-color: var(--dx-gold); box-shadow: 0 0 0 8px rgba(244, 196, 48, .2); }
 .dx-when { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--dx-gold); }
 .dx-timeline h3 { font-size: clamp(24px, 2.3vw, 34px); color: var(--paper); letter-spacing: -.015em; }
 .dx-timeline p { color: var(--dx-text); font-size: 15.5px; line-height: 1.65; max-width: 40ch; }
@@ -2135,7 +2135,7 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
 
 /* ---------- Keyboard focus: a clear ring on every background ---------- */
 /* Dark and photo areas: a gold ring instead of the green one, which would vanish on dark */
-.hero-xl :focus-visible, .districts :focus-visible, .member-band :focus-visible, .selected-work :focus-visible,
+.hero-xl :focus-visible, .districts :focus-visible, .member-band :focus-visible,
 .tier-patron :focus-visible, .sq.first :focus-visible, .topbar :focus-visible { outline-color: var(--yellow); }
 /* Pillar tabs, slider arrows/dots, nav dropdown links and form fields get a visible ring */
 .pillar-tabs button:focus-visible, .slider-arrows button:focus-visible, .slider-dots button:focus-visible,

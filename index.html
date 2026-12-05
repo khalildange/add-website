@@ -76,7 +76,6 @@
       <h1>Abuja's home for <em>Nigerian design.</em></h1>
       <p class="hero-xl-lede">A platform showcasing architecture, interiors, art, fashion and product design together, supporting collaboration and connecting creative businesses with opportunities.</p>
       <div class="cta-row hero-ctas">
-        <a class="btn hero-cta" href="membership.html">Become a founding member <span aria-hidden="true">→</span></a>
         <a class="hero-link" href="#whos-in">Explore the district <span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -278,7 +277,7 @@
         ? `<div class="pp-intro"><span class="n">Across the pillars</span><h3>A first look</h3><p>A few of our members, from architecture and interiors to fashion. Use the tabs to see everyone in a pillar.</p></div>`
         : `<div class="pp-intro">${photo(k, members)}<span class="n">0${Object.keys(DD.CATS).indexOf(k) + 1}</span><h3>${DD.CATS[k]}</h3><p>${DD.CAT_INFO[k]}</p>${members.length ? `<a class="btn" href="directory.html?cat=${k}">All ${DD.esc(DD.CATS[k])} members</a>` : ''}</div>`}
       ${members.length ? `<div class="studio-grid pp-members${k === 'featured' ? ' pp-featured' : ''}">${members.map(s => DD.card(s, true)).join('')}</div>` : `<div class="pp-open">
-        <p class="pp-badge"><span aria-hidden="true"></span>Founding spots open</p>
+        <p class="eyebrow clay pp-badge">Founding spots open</p>
         <p class="pp-open-title">Claim a founding spot in ${DD.esc(DD.CATS[k])}.</p>
         <p class="pp-open-lede">${pitch[k] || DD.esc(DD.CAT_INFO[k] || '')}</p>
         <p class="pp-who-h">Who it's for</p>

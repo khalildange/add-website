@@ -2,19 +2,6 @@
    Loaded on index.html only, after styles.css. Remove this file and its <link>/<script> to undo. */
 
 
-/* ---------- Selected work as a dark editorial band ---------- */
-.selected-work { color: var(--paper); } /* background + pattern: shared dark-band rule in styles.css */
-.selected-work .section-head { border-color: rgba(247, 245, 238, .16); }
-.selected-work .section-head h2 em { color: var(--yellow); }
-.selected-work .section-head a { color: var(--paper); }
-.selected-work .wi-img { background: #1c1f1d; }
-.selected-work .wi-meta { color: rgba(247, 245, 238, .62); }
-.selected-work .wi-meta b { color: var(--yellow); }
-.selected-work .wi-by { color: rgba(247, 245, 238, .7); }
-.selected-work .work-item:hover .wi-by, .selected-work .work-item:focus-visible .wi-by { color: var(--yellow); }
-.selected-work .work-item:hover .wi-title, .selected-work .work-item:focus-visible .wi-title { color: var(--yellow); }
-.selected-work .work-item:focus-visible { outline: 2px solid var(--yellow); outline-offset: 6px; border-radius: 6px; }
-
 /* ---------- Pillar intros: member photo + editorial numbering ---------- */
 .pp-intro .n {
   font-family: var(--serif); font-style: italic; font-size: 44px; line-height: 1; letter-spacing: 0;
@@ -55,18 +42,8 @@
 
 /* ================= Conversion upgrades (homepage) ================= */
 
-/* ---- Hero: gold primary CTA beside the understated "Explore the district" link ---- */
+/* ---- Hero: "Explore the district" link ---- */
 .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 6px; }
-.btn.hero-cta {
-  background: var(--yellow); border-color: var(--yellow); color: var(--black);
-  font-weight: 600; padding: 14px 24px; min-height: 48px; gap: 10px;
-  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .55);
-  transition: background-color .25s, border-color .25s, transform .25s, box-shadow .25s;
-}
-.btn.hero-cta:hover { background: #ffd65a; border-color: #ffd65a; color: var(--black); transform: translateY(-1px); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .6); }
-.btn.hero-cta:active { transform: translateY(0); }
-.btn.hero-cta span { transition: transform .25s; }
-.btn.hero-cta:hover span { transform: translateX(3px); }
 .hero-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
 
 /* ---- Hero: member-work teaser pill, bottom right (desktop only) ---- */
@@ -78,11 +55,11 @@
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   transition: border-color .25s, background-color .25s;
 }
-.hero-teaser b { font-weight: 600; color: var(--yellow); }
+.hero-teaser b { font-weight: 600; color: #fff; }
 .ht-sep { width: 4px; height: 4px; border-radius: 50%; background: rgba(247, 245, 238, .5); }
-.ht-go { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: rgba(244, 196, 48, .14); color: var(--yellow); font-weight: 600; transition: background-color .25s, color .25s; }
-.hero-teaser:hover { border-color: rgba(244, 196, 48, .6); background: rgba(14, 16, 15, .66); }
-.hero-teaser:hover .ht-go { background: var(--yellow); color: var(--black); }
+.ht-go { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: rgba(247, 245, 238, .14); color: #fff; font-weight: 600; transition: background-color .25s, color .25s; }
+.hero-teaser:hover { border-color: rgba(247, 245, 238, .5); background: rgba(14, 16, 15, .66); }
+.hero-teaser:hover .ht-go { background: var(--paper); color: var(--ink); }
 @media (max-width: 1100px) { .hero-teaser { display: none; } }
 
 /* Sections the hero links scroll to land below the sticky header */
@@ -100,37 +77,26 @@
 }
 
 /* ---- "Founding spots open" conversion card for pillars with no members yet ---- */
-.pp-open {
-  gap: 14px; padding: clamp(24px, 3vw, 40px); border: 1px solid rgba(22, 99, 63, .22); border-radius: 16px;
-  background: #fbf9f4; box-shadow: 0 18px 40px -32px rgba(15, 74, 46, .45); position: relative; overflow: hidden;
-}
-.pp-open::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--yellow), var(--green)); }
-.pp-badge {
-  justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
-  background: rgba(22, 99, 63, .1); color: var(--green-deep, #0f4a2e); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-}
-.pp-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 3px rgba(244, 196, 48, .3); }
+/* Card keeps its original dashed beige look (styles.css); only the layout pieces are added here */
+.pp-badge { justify-self: start; font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--clay-text, #9e4622); }
 .pp-open .pp-open-title { font-size: clamp(24px, 2.2vw, 30px); }
-.pp-open-lede { color: var(--ink) !important; font-size: 16.5px; line-height: 1.6; max-width: 58ch; }
+.pp-open-lede { font-size: 16.5px; line-height: 1.6; max-width: 58ch; }
 .pp-open-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 10px; }
-.pp-open-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--green-deep, #0f4a2e); font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(15, 74, 46, .35); }
+.pp-open-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(26, 26, 24, .35); }
 .pp-open-link:hover { text-decoration-color: currentColor; }
 .pp-open-note { font-size: 13px; color: var(--muted); }
 
 /* ---- Why join: closing CTA bar ---- */
 .join-bar {
-  margin-top: clamp(36px, 5vw, 64px); padding: clamp(20px, 2.6vw, 28px) clamp(20px, 3vw, 36px);
+  margin-top: clamp(36px, 5vw, 64px); padding-top: clamp(24px, 3vw, 32px);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px;
-  background: rgba(255, 255, 255, .6); border: 1px solid rgba(26, 26, 24, .12); border-radius: 16px;
+  border-top: 1px solid var(--line);
 }
 .join-bar-text { font-family: var(--display); font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -.01em; max-width: 34ch; }
 .join-bar .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---- Phones: CTAs stack cleanly with comfortable tap targets ---- */
 @media (max-width: 520px) {
-  .hero-ctas { flex-direction: column; align-items: stretch; gap: 8px; }
-  .btn.hero-cta { width: 100%; justify-content: center; }
-  .hero-link { justify-content: center; }
   .pp-open-ctas { flex-direction: column; align-items: stretch; }
   .pp-open-ctas .btn { justify-content: center; }
   .pp-open-link { justify-content: center; }

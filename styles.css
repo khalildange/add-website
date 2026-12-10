@@ -419,7 +419,6 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 .legal { max-width: 760px; padding: 48px var(--gutter) 96px; display: grid; gap: 16px; font-size: 17px; line-height: 1.7; }
 .legal h2 { font-size: 32px; margin-top: 24px; }
 .legal ul { padding-left: 20px; display: grid; gap: 6px; }
-.draft-note { background: #fbe9c9; border-left: 3px solid var(--ochre); padding: 14px 18px; font-size: 15px; }
 .notfound { border-bottom: 0; min-height: 60vh; }
 .notfound h1 { font-size: clamp(48px, 8vw, 112px); max-width: 14ch; margin-top: 16px; }
 @media (max-width: 960px) {
@@ -567,7 +566,6 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 .badge.maker { background: var(--clay-text); }
 .newsletter { background: var(--clay-text); }
 .newsletter .eyebrow, .member-band .eyebrow, .districts .eyebrow { opacity: 1 !important; color: inherit; }
-.draft-note { background: #f6e6cf; }
 
 /* ==========================================================================
    Audit pass: header & navigation
@@ -824,7 +822,6 @@ h3 { letter-spacing: -.015em; line-height: 1.15; }
 .tier-patron { background: var(--ink); }
 .nav-menu { border-radius: 10px; background: #f7f4ee; }
 .sample-note { border-left-color: var(--ochre); }
-.draft-note { background: #f2e7d3; border-left-color: var(--ochre); }
 .btn { border-color: rgba(34,31,28,.85); }
 .btn.solid { background: var(--ink); border-color: var(--ink); }
 .btn.solid:hover { background: var(--clay-text); border-color: var(--clay-text); }
@@ -931,7 +928,7 @@ a:hover .zoom { transform: scale(1.012); }
 .hero-xl-inner { width: 100%; padding-block: 120px clamp(40px, 6vw, 80px); display: grid; gap: 22px; }
 .hero-xl .eyebrow { color: rgba(255,255,255,.86); }
 .hero-xl h1 { font-size: clamp(44px, 6.6vw, 104px); line-height: .98; max-width: 16ch; color: #fff; }
-.hero-xl h1 em { display: block; color: #f4c430; }
+.hero-xl h1 em { display: block; color: var(--yellow); }
 .hero-xl-lede { font-size: clamp(17px, 1.5vw, 20px); max-width: 52ch; color: rgba(255,255,255,.9); line-height: 1.55; }
 .hero-xl .cta-row { margin-top: 6px; }
 
@@ -1064,7 +1061,7 @@ a:hover .zoom { transform: scale(1.012); }
 .sq-when { font-size: 13px; letter-spacing: .08em; color: var(--muted); }
 .sq.first .sq-when { color: #d9d1c4; }
 .sq-when b { display: block; font-family: var(--display); font-weight: 500; font-size: 36px; letter-spacing: -.04em; line-height: 1; color: var(--clay-text); margin-bottom: 4px; }
-.sq.first .sq-when b { color: #f4c430; }
+.sq.first .sq-when b { color: var(--yellow); }
 .sq-sector { font-family: var(--display); font-weight: 500; font-size: 19px; letter-spacing: -.02em; line-height: 1.2; }
 .sq.tba .sq-sector { color: var(--muted); font-family: var(--sans); font-size: 14px; font-weight: 400; letter-spacing: 0; }
 .sq.first.tba .sq-sector { color: #d9d1c4; }
@@ -1097,7 +1094,7 @@ a:hover .zoom { transform: scale(1.012); }
   --ng: #111111;        /* Nigerian green: buttons, labels (5.8:1 on linen) */
   --ng-deep: #0d0d0d;   /* deep green: bands and footer (9.8:1 with white) */
   --ng-tint: #e9ebf2;   /* soft green surface */
-  --on-green: #f4c430;  /* warm highlight on green (6.4:1) */
+  --on-green: #c49a45;  /* warm highlight on green (6.4:1) */
   --on-green-muted: #c9cfc0;
 }
 ::selection { background: #dcdcd2; }
@@ -1130,7 +1127,7 @@ a:hover .zoom { transform: scale(1.012); }
 .ec-date b, .sq-when b { color: var(--ng); }
 .ec-go, .offer-list a:hover .more, .sq-note a { color: var(--ng); }
 .event-card:hover, .event-card:focus-visible { border-color: var(--ng); }
-.sample-note, .draft-note { border-left-color: var(--ng); }
+.sample-note { border-left-color: var(--ng); }
 .marquee i { color: var(--ng); }
 .st-go { border-color: rgba(255,255,255,.8); }
 .start-tile:hover .st-go, .start-tile:focus-visible .st-go { color: var(--ng-deep); }
@@ -1261,7 +1258,7 @@ footer.site { border-top: 1px solid var(--line); }
 .hero-slot { background:
   radial-gradient(110% 90% at 88% 0%, rgba(240,201,168,.22), transparent 55%),
   radial-gradient(80% 90% at 0% 100%, rgba(17,17,17,.45), transparent 60%),
-  linear-gradient(160deg, #1c1c1c 0%, #0d0d0d 65%, #080808 100%); }
+  linear-gradient(160deg, #4a3322 0%, #3e2a1c 65%, #22160e 100%); }
 .hero-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-xl:has(.hero-slot img)::before { background: linear-gradient(180deg, rgba(16,14,12,.2) 0%, rgba(16,14,12,.72) 100%), linear-gradient(90deg, rgba(16,14,12,.5), transparent 75%); }
 .hero-credit { position: absolute; right: var(--gutter); bottom: 14px; font-size: 12px; color: rgba(255,255,255,.75); }
@@ -1337,7 +1334,7 @@ footer.site { border-top: 1px solid var(--line); }
    BRAND PALETTE: Adire Indigo leads, Laterite Clay accents, Sahel Sand gives space
    (brand direction guide, 23 Nov 2026). Variable names --ng* kept from the green era.
    ========================================================================== */
-:root { --clay: #b5653a; --sand: #e8dcc6; --brass: #f4c430; --dye-blue: #3f8a5f; }
+:root { --clay: #b5653a; --sand: #e8dcc6; --brass: #c49a45; --dye-blue: #3f8a5f; }
 /* WhatsApp button follows the brand: indigo outline, the small green dot still signals WhatsApp */
 .btn.wa { border-color: var(--ng); color: var(--ng); }
 .btn.wa:hover { background: var(--ng); border-color: var(--ng); color: #fff; }
@@ -1366,7 +1363,7 @@ header.site .logo .wordmark small, footer.site .logo .wordmark small { color: va
 html { background: var(--paper); }
 body { background: var(--paper); color: var(--ink); }
 ::selection { background: #efe3a8; color: var(--ink); }
-.lede, .fit-intro p:last-child, .faq-list details p { color: #3b4052; }
+.lede, .fit-intro p:last-child, .faq-list details p { color: var(--ink); }
 .districts .lede, .on-dark-lede, .districts .stages p { color: #dcdcd2; }
 
 /* Type: editorial serif italic for the highlighted words in headlines */
@@ -1396,14 +1393,14 @@ footer.site { background: var(--paper); border-top-color: var(--line); }
 .art { background-color: #d9cdb9; }
 .p-palm { background:
   repeating-radial-gradient(circle at 110% 120%, transparent 0 24px, rgba(255,255,255,.07) 24px 25px),
-  linear-gradient(200deg, #3f8a5f, #16633f); }
+  linear-gradient(200deg, #6b4a2f, #3e2a1c); }
 .p-concrete { background:
   linear-gradient(90deg, transparent 49.7%, rgba(31,36,52,.06) 50%, transparent 50.3%) 0 0/120px 100%,
   linear-gradient(0deg, transparent 49.7%, rgba(31,36,52,.05) 50%, transparent 50.3%) 0 0/100% 80px,
   linear-gradient(180deg, #e3d8c5, #cdbfa6); }
 .p-asooke { background:
-  linear-gradient(90deg, #111111 0 14%, #b5653a 14% 16%, #111111 16% 30%, #e8dcc6 30% 32%, #111111 32% 47%,
-    #f4c430 47% 48.5%, #111111 48.5% 62%, #3f8a5f 62% 66%, #111111 66% 80%, #b5653a 80% 82%, #111111 82%); }
+  linear-gradient(90deg, #3e2a1c 0 14%, #8c6a43 14% 16%, #3e2a1c 16% 30%, #e8dcc6 30% 32%, #3e2a1c 32% 47%,
+    var(--yellow) 47% 48.5%, #3e2a1c 48.5% 62%, #c49a45 62% 66%, #3e2a1c 66% 80%, #8c6a43 80% 82%, #3e2a1c 82%); }
 .p-sun { background:
   radial-gradient(circle at 72% 34%, rgba(232,220,198,.9) 0 15%, transparent 15.4%),
   linear-gradient(180deg, #c98a62, #b5653a 70%, #9a4f2b); }
@@ -1418,12 +1415,12 @@ footer.site { background: var(--paper); border-top-color: var(--line); }
 /* Inner-page heroes: the same clean indigo field as the homepage (no busy patterns behind text) */
 .hero-xl > .hero-xl-media.art { background:
   radial-gradient(110% 90% at 88% 0%, rgba(232,220,198,.16), transparent 55%),
-  radial-gradient(80% 90% at 0% 100%, rgba(63,138,95,.28), transparent 60%),
-  linear-gradient(160deg, #1c1c1c 0%, #0d0d0d 65%, #080808 100%); }
+  radial-gradient(80% 90% at 0% 100%, rgba(196,154,69,.22), transparent 60%),
+  linear-gradient(160deg, #4a3322 0%, #3e2a1c 65%, #22160e 100%); }
 .hero-xl > .hero-xl-media.art::after { display: none; }
 .hero-xl::before { background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.35) 100%); }
 .hero-xl:has(.hero-slot img)::before, .hero-xl:has(.hero-xl-media img)::before { background: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.72) 100%), linear-gradient(90deg, rgba(0,0,0,.5), transparent 75%); }
-.hero-xl h1 em { color: #f4c430; }
+.hero-xl h1 em { color: var(--yellow); }
 
 /* Hovers: quiet. No lifting, no zooming; a slightly firmer edge and a whisper of shadow */
 .event-card, .q-card, .join-card, .tier, .intent, .fit-choices button, .studio, .project-card, .programme, .start-tile {
@@ -1559,8 +1556,8 @@ a:hover .zoom, .pillar:hover .art, .start-tile:hover .art, .work-gallery a:hover
   --black: #111111;
   --green: #16633f;      /* buttons, labels, small accents (6.8:1 on paper) */
   --green-deep: #0f4a2e; /* bands */
-  --yellow: #f4c430;     /* highlights on black and green; the newsletter band */
-  --ng: var(--green); --ng-deep: var(--green-deep); --on-green: var(--yellow);
+  --yellow: #c49a45;     /* highlights on black and green; the newsletter band */
+  --ng: var(--green); --ng-deep: var(--green-deep); --on-green: #c49a45;
   --clay: var(--green); --clay-text: var(--green);
   --ink: #141414; --muted: #57554d;
   --paper: #f7f5ee; --paper-2: #efeadc; --surface: #fdfbf5; --line: #e2ddcf; --line-strong: #cbc4b0;
@@ -1572,10 +1569,10 @@ html, body { background: var(--paper); color: var(--ink); }
 /* Black: top bar and page heroes; yellow accents on black */
 .topbar { background: var(--black); }
 .topbar a { color: var(--yellow); }
-.hero-slot, .hero-xl > .hero-xl-media.art { background: #111111 !important; }
+.hero-slot, .hero-xl > .hero-xl-media.art { background: #3e2a1c !important; }
 .hero-xl h1 em, .hero-xl em { color: var(--yellow); }
 .hero-xl .btn.light { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
-.hero-xl .btn.light:hover { background: #ffd54d; border-color: #ffd54d; color: var(--black); }
+.hero-xl .btn.light:hover { background: #d9b266; border-color: #d9b266; color: var(--black); }
 .hero-xl .btn.on-dark:hover { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
 
 /* Green: bands with yellow highlights */
@@ -1612,7 +1609,7 @@ h1 em, h2 em { color: var(--green); }
 
 /* Hero: oversized outlined ADD letters, bottom right */
 .hero-slot { overflow: hidden; }
-.hero-mark { position: absolute; right: -2vw; bottom: -6vw; font-family: var(--display); font-weight: 700; font-size: clamp(180px, 34vw, 520px); line-height: .8; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.5px rgba(244,196,48,.55); user-select: none; pointer-events: none; }
+.hero-mark { position: absolute; right: -2vw; bottom: -6vw; font-family: var(--display); font-weight: 700; font-size: clamp(180px, 34vw, 520px); line-height: .8; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.5px rgba(196,154,69,.55); user-select: none; pointer-events: none; }
 @media (max-width: 760px) { .hero-mark { font-size: 62vw; bottom: -10vw; -webkit-text-stroke-width: 1px; opacity: .6; } }
 
 /* Ticker: the six pillars sliding past on yellow */
@@ -1625,7 +1622,7 @@ h1 em, h2 em { color: var(--green); }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
 /* Headline accent words: a yellow marker stroke under the green italic (light backgrounds only) */
-main h2 em { background: linear-gradient(transparent 62%, rgba(244,196,48,.55) 62%, rgba(244,196,48,.55) 92%, transparent 92%); padding: 0 .08em; }
+main h2 em { background: linear-gradient(transparent 62%, rgba(196,154,69,.55) 62%, rgba(196,154,69,.55) 92%, transparent 92%); padding: 0 .08em; }
 .districts h2 em, .member-band h2 em, .newsletter h2 em, .hero-xl h1 em, .tier-patron h3 em { background: none; padding: 0; }
 
 /* Selected work: editorial grid, one large piece and two stacked */
@@ -1661,7 +1658,7 @@ main h2 em { background: none; padding: 0; }
 .hero-xl > .hero-xl-media.art::after {
   content: "ADD"; display: block; position: absolute; inset: auto -2vw -6vw auto; left: auto; top: auto;
   font-family: var(--display); font-weight: 700; font-size: clamp(160px, 28vw, 440px); line-height: .8; letter-spacing: -.06em;
-  color: transparent; -webkit-text-stroke: 1.5px rgba(244,196,48,.45); text-shadow: none; background: none; padding: 0; text-transform: none;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(196,154,69,.45); text-shadow: none; background: none; padding: 0; text-transform: none;
   pointer-events: none; }
 @media (max-width: 760px) { .hero-xl > .hero-xl-media.art::after { font-size: 58vw; bottom: -10vw; -webkit-text-stroke-width: 1px; opacity: .6; } }
 
@@ -1720,7 +1717,7 @@ main h2 em { background: none; padding: 0; }
 .stages-anim li::before { content: ""; position: absolute; top: -1px; left: 0; height: 2px; width: 0; background: currentColor; opacity: .5; transition: width 1s cubic-bezier(.2,.7,.2,1); }
 .stages-anim li.now::before { height: 3px; opacity: 1; background: var(--yellow); }
 .stages-anim li::after { content: ""; position: absolute; top: -6px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: currentColor; transform: scale(0); transition: transform .5s ease .2s; }
-.stages-anim li.now::after { background: var(--yellow); box-shadow: 0 0 0 0 rgba(244,196,48,.6); }
+.stages-anim li.now::after { background: var(--yellow); box-shadow: 0 0 0 0 rgba(196,154,69,.6); }
 .stages-anim.in-view li { transform: none; opacity: .75 !important; }
 .stages-anim.in-view li.now { opacity: 1 !important; }
 .stages-anim.in-view li::before { width: 100%; }
@@ -1729,7 +1726,7 @@ main h2 em { background: none; padding: 0; }
 .stages-anim.in-view li:nth-child(2), .stages-anim.in-view li:nth-child(2)::before { transition-delay: .25s; }
 .stages-anim.in-view li:nth-child(3), .stages-anim.in-view li:nth-child(3)::before { transition-delay: .5s; }
 .stages-anim li > * { transition: inherit; }
-@keyframes now-pulse { 0% { box-shadow: 0 0 0 0 rgba(244,196,48,.6); } 70% { box-shadow: 0 0 0 12px rgba(244,196,48,0); } 100% { box-shadow: 0 0 0 0 rgba(244,196,48,0); } }
+@keyframes now-pulse { 0% { box-shadow: 0 0 0 0 rgba(196,154,69,.6); } 70% { box-shadow: 0 0 0 12px rgba(196,154,69,0); } 100% { box-shadow: 0 0 0 0 rgba(196,154,69,0); } }
 .section:not(.districts) .stages-anim li.now::before, .section:not(.districts) .stages-anim li.now::after { background: var(--green); }
 @media (prefers-reduced-motion: reduce) {
   .stages-anim li, .stages-anim li::before, .stages-anim li::after { transition: none !important; }
@@ -1754,7 +1751,7 @@ main h2 em { background: none; padding: 0; }
 
 
 /* ---------- Hero video: aerial of Abuja (Pexels), cropped to the mosque and skyline ---------- */
-.hero-video-wrap { overflow: hidden; background: #111 url("img/hero/abuja-aerial.webp") center 58% / cover no-repeat; }
+.hero-video-wrap { overflow: hidden; background: #3e2a1c url("img/hero/abuja-aerial.webp") center 58% / cover no-repeat; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
 .hero-xl:has(.hero-video)::before { background: linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.15) 100%), linear-gradient(180deg, rgba(0,0,0,.1) 40%, rgba(0,0,0,.55) 100%); }
 @media (max-width: 760px) {
@@ -1764,7 +1761,7 @@ main h2 em { background: none; padding: 0; }
 }
 
 /* ---------- The District hero: the National Mosque from above ---------- */
-.hero-photo { overflow: hidden; background: #111; }
+.hero-photo { overflow: hidden; background: #3e2a1c; }
 .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
 .hero-xl:has(.hero-photo)::before { background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.5) 45%, rgba(0,0,0,.15) 100%), linear-gradient(180deg, rgba(0,0,0,.05) 45%, rgba(0,0,0,.5) 100%); }
 .hero-xl .hero-credit { position: absolute; right: var(--gutter); bottom: 12px; margin: 0; z-index: 1; font-size: 11px; letter-spacing: .04em; color: rgba(255,255,255,.7); }
@@ -1839,7 +1836,7 @@ header.site .wrap { transition: padding .4s var(--ease-out); }
   .work-item:hover .wi-img img, .studio:hover .frame img, .work-gallery a:hover img { transform: none; }
 }
 /* Parallax room: the hero background extends above and below so no gap shows as it drifts */
-.hero-xl { background: #111; }
+.hero-xl { background: #3e2a1c; }
 .js-motion .hero-xl > .hero-xl-media { top: -16%; bottom: -16%; height: auto; }
 .will-reveal.seen, .benefits li.will-reveal.seen { opacity: 1 !important; transform: none !important; clip-path: inset(0 0 0 0) !important; }
 
@@ -1954,9 +1951,9 @@ header.site .wrap { transition: padding .4s var(--ease-out); }
 .pp-members.slider { scroll-padding-left: 0; }
 
 /* Pillar tabs: open pillars read as an invitation, with a short "Open" badge and a green dot */
-.pillar-tabs button.is-open { border-color: rgba(22, 99, 63, .45); color: var(--green-deep, #0f4a2e); background: rgba(22, 99, 63, .05); }
-.pillar-tabs button.is-open:hover { border-color: var(--green); background: rgba(22, 99, 63, .09); }
-.pillar-tabs button .pt-n.pt-open { display: inline-flex; align-items: center; gap: 5px; background: rgba(22, 99, 63, .12); color: var(--green-deep, #0f4a2e); font-weight: 600; }
+.pillar-tabs button.is-open { border-color: rgba(62, 42, 28, .45); color: var(--green-deep); background: rgba(62, 42, 28, .05); }
+.pillar-tabs button.is-open:hover { border-color: var(--green); background: rgba(62, 42, 28, .09); }
+.pillar-tabs button .pt-n.pt-open { display: inline-flex; align-items: center; gap: 5px; background: rgba(62, 42, 28, .12); color: var(--green-deep); font-weight: 600; }
 .pillar-tabs button .pt-n.pt-open::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 .pillar-tabs button.is-open[aria-selected="true"] { color: #fff; }
 .pillar-tabs button.is-open[aria-selected="true"] .pt-n.pt-open { background: var(--yellow); color: var(--black); }
@@ -1978,7 +1975,7 @@ header.site .wrap { transition: padding .4s var(--ease-out); }
 .ticker { border-bottom-color: rgba(17, 17, 17, .12); }
 
 /* Header: the "Abuja Design District" sub-label reads clearly */
-header.site .logo .wordmark small { color: var(--green-deep, #0f4a2e); font-weight: 600; }
+header.site .logo .wordmark small { color: var(--green-deep); font-weight: 600; }
 
 /* Logo badges on member cards: bigger, with the mark filling the badge */
 .logo-badge { width: 84px; height: 84px; left: 14px; bottom: 14px; padding: 0; border-radius: 14px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 10px 22px -8px rgba(0, 0, 0, .45); }
@@ -2042,11 +2039,11 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
    The pattern sits in the background itself (not a ::before), so .curve-top's wavy edge keeps working. */
 :root {
   --obsidian: #0e100f;
-  --adire-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23F7F5F0' stroke-opacity='.06' stroke-width='1.4'%3E%3Ccircle cx='48' cy='48' r='18'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Cpath d='M48 0v20M48 76v20M0 48h20M76 48h20'/%3E%3Cpath d='M6 6l14 14M90 6L76 20M6 90l14-14M90 90L76 76' stroke-dasharray='2 4'/%3E%3C/g%3E%3Cg fill='%23F7F5F0' fill-opacity='.06'%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='96' r='3'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --adire-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23F8F3EA' stroke-opacity='.06' stroke-width='1.4'%3E%3Ccircle cx='48' cy='48' r='18'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Cpath d='M48 0v20M48 76v20M0 48h20M76 48h20'/%3E%3Cpath d='M6 6l14 14M90 6L76 20M6 90l14-14M90 90L76 76' stroke-dasharray='2 4'/%3E%3C/g%3E%3Cg fill='%23F8F3EA' fill-opacity='.06'%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='96' r='3'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3C/g%3E%3C/svg%3E");
 }
 /* Every coloured area keeps its own colour; only the pattern is added on top.
    Dark areas get the pale pattern, light/colour areas the dark-ink one. */
-:root { --adire-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%231A1A18' stroke-opacity='.07' stroke-width='1.4'%3E%3Ccircle cx='48' cy='48' r='18'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Cpath d='M48 0v20M48 76v20M0 48h20M76 48h20'/%3E%3Cpath d='M6 6l14 14M90 6L76 20M6 90l14-14M90 90L76 76' stroke-dasharray='2 4'/%3E%3C/g%3E%3Cg fill='%231A1A18' fill-opacity='.07'%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='96' r='3'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3C/g%3E%3C/svg%3E"); }
+:root { --adire-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%233E2A1C' stroke-opacity='.07' stroke-width='1.4'%3E%3Ccircle cx='48' cy='48' r='18'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Cpath d='M48 0v20M48 76v20M0 48h20M76 48h20'/%3E%3Cpath d='M6 6l14 14M90 6L76 20M6 90l14-14M90 90L76 76' stroke-dasharray='2 4'/%3E%3C/g%3E%3Cg fill='%233E2A1C' fill-opacity='.07'%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='96' r='3'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3C/g%3E%3C/svg%3E"); }
 .districts, .member-band, .tier.tier-patron, .sq.first {
   background-image: var(--adire-faint); background-size: 96px 96px; background-repeat: repeat;
 }
@@ -2067,7 +2064,7 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
 
 /* ---------- "A district without walls": dark editorial layout (intro + stats, then a dotted timeline) ---------- */
 .dx-grow {
-  --dx-gold: var(--yellow); --dx-gold-line: rgba(244, 196, 48, .45); --dx-text: rgba(247, 245, 238, .8);
+  --dx-gold: var(--yellow); --dx-gold-line: rgba(196, 154, 69, .45); --dx-text: rgba(247, 245, 238, .8);
   background-color: var(--green-deep); color: var(--paper);
   padding-block: clamp(64px, 8vw, 120px);
 }
@@ -2087,7 +2084,7 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
 .dx-timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 1px; background: var(--dx-gold-line); }
 .dx-timeline li { position: relative; display: grid; gap: 12px; align-content: start; padding-top: 44px; }
 .dx-dot { position: absolute; top: 4px; left: 0; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--dx-gold); background: var(--green-deep); }
-.dx-timeline li.now .dx-dot { top: 1px; width: 19px; height: 19px; background: var(--dx-gold); border-color: var(--dx-gold); box-shadow: 0 0 0 8px rgba(244, 196, 48, .2); }
+.dx-timeline li.now .dx-dot { top: 1px; width: 19px; height: 19px; background: var(--dx-gold); border-color: var(--dx-gold); box-shadow: 0 0 0 8px rgba(196, 154, 69, .2); }
 .dx-when { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--dx-gold); }
 .dx-timeline h3 { font-size: clamp(24px, 2.3vw, 34px); color: var(--paper); letter-spacing: -.015em; }
 .dx-timeline p { color: var(--dx-text); font-size: 15.5px; line-height: 1.65; max-width: 40ch; }
@@ -2146,3 +2143,105 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
 
 /* Buttons space their pieces 8px apart; pull a marked "ADD" back to a normal word space */
 .btn .add-mark { margin-inline: -4px; }
+
+/* ==========================================================================
+   ADD brand colours and type (Dec 2026). Loaded last, so it wins over the
+   earlier palettes; old variable names are kept so every rule picks it up.
+   Neutrals lead, Kola Brown carries the type, pillar colours are accents.
+   ========================================================================== */
+:root {
+  /* Pillar colours, each with its lighter partner for dark backgrounds */
+  --usuma: #1c6045; --usuma-light: #3e9a6e;        /* Architecture */
+  --kola: #3e2a1c; --kola-light: #c9a27e;          /* Interiors */
+  --brass-gold: #c49a45; --brass-light: #d9b266;   /* Art & Galleries */
+  --indigo: #22305e; --indigo-light: #7c90cf;      /* Fashion & Textiles */
+  --laterite: #b5653a; --laterite-light: #d17e52;  /* Furniture & Objects */
+  --calabash: #8c6a43; --calabash-light: #b8925e;  /* Craft & Heritage */
+  --obsidian: #141210; --obsidian-light: #ede3d1;  /* Media & Experience */
+  --harmattan: #f5efe4; --sahel: #e8dcc6;          /* page; panels and cards */
+
+  --black: var(--kola); --ink: var(--kola); --muted: #6e5f55; --byline: var(--kola);
+  --paper: var(--harmattan); --paper-2: #eee5d5; --surface: #fff;
+  --line: #e0d3bb; --line-strong: #cbb999; --line-card: var(--sahel);
+  --stone: var(--sahel); --sand: var(--sahel); --sage: var(--sahel); --ng-tint: #eee5d5; --cream: var(--sahel);
+  --green: var(--usuma); --green-2: var(--usuma); --green-deep: var(--usuma); --ng: var(--usuma); --ng-deep: var(--usuma);
+  --yellow: var(--brass-gold); --on-green: var(--brass-light); --brass: var(--brass-gold);
+  --marigold: var(--brass-gold); --ochre: var(--brass-gold); --clay: var(--brass-gold);
+  --clay-text: var(--usuma);   /* small labels: brass is too faint on cream */
+  --on-forest: var(--harmattan); --on-forest-muted: rgba(245, 239, 228, .84); --forest-line: rgba(245, 239, 228, .2);
+  --card-shadow: 0 18px 34px -22px rgba(62, 42, 28, .38);
+
+  /* Two typefaces: Anton for headlines (always lowercase), Fira Sans for the rest */
+  --poster: "Anton", "Arial Narrow", Impact, sans-serif;
+  --display: "Fira Sans", system-ui, sans-serif;
+  --sans: "Fira Sans", system-ui, sans-serif;
+  --serif: "Fira Sans", system-ui, sans-serif;
+}
+
+/* ---------- Type ---------- */
+h1, h2, .foot-word, .st-title, .dx-stats dd, .stat-strip b, .ticker span, .hero-mark, .ms-title, .pp-open-title {
+  font-family: var(--poster); font-weight: 400; letter-spacing: 0; text-transform: lowercase;
+}
+h1, h2 { line-height: 1.08; }
+h1 { font-size: clamp(46px, 7.4vw, 108px); }
+h2 { font-size: clamp(34px, 4.4vw, 62px); }
+h1 em, h2 em, .hero-xl h1 em, .newsletter h2 em, .tier-patron h3 em, .pv-intro h3 em {
+  font-family: inherit; font-style: normal; font-weight: inherit; font-size: 1em; line-height: inherit; letter-spacing: 0;
+}
+h1 em, h2 em, .foot-word em { color: var(--usuma); }
+main h2 em { background: none; padding: 0; }
+.hero-xl h1 em, .hero-xl em, .districts h2 em, .member-band h2 em, .tier-patron h3 em { color: var(--brass-light); }
+h3, h4 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; }
+.founders-quote blockquote, .purpose { font-family: var(--sans); font-style: normal; font-weight: 400; letter-spacing: -.01em; }
+/* "ADD": lowercase Anton inside headlines, SemiBold Fira Sans in running text */
+.add-mark { font-family: inherit; font-weight: 600; letter-spacing: 0; }
+h1 .add-mark, h2 .add-mark, .st-title .add-mark, .ms-title .add-mark, .pp-open-title .add-mark, .foot-word .add-mark { font-weight: 400; }
+
+/* Large outlined "add" behind the page headers */
+.hero-mark, .hero-xl > .hero-xl-media.art::after { font-family: var(--poster); font-weight: 400; letter-spacing: 0; text-transform: lowercase; }
+
+/* ---------- Primary logo: the approved artwork, never under 120px wide ---------- */
+.logo img { width: 120px; height: auto; border-radius: 0; }
+.foot-logo img { width: 180px; height: auto; }
+header.site .wrap { padding-block: 10px; }
+
+/* Small labels on green need the sand, not brass */
+.dx-eyebrow, .dx-when, .districts .stages li.now .stage-when { color: var(--sahel); }
+
+.tier-patron .eyebrow, .tier-patron .tier-who { color: rgba(245, 239, 228, .88); }
+/* On brass, type is obsidian (a tested pairing); green on brass is too faint */
+.newsletter h2 em { color: inherit !important; }
+.newsletter, .newsletter h2, .ticker, .ticker i { color: var(--obsidian) !important; }
+/* Programme list on the green band: small text in sand */
+.districts .district-list .n, .districts .district-list .count, .districts .district-list .tag { color: var(--sahel) !important; opacity: 1; }
+
+/* ---------- Pillars: each owns one colour ---------- */
+[data-pillar="architecture"], .pillar[href$="cat=architecture"] { --pc: var(--usuma); }
+[data-pillar="interiors"], .pillar[href$="cat=interiors"] { --pc: var(--kola); }
+[data-pillar="art"], .pillar[href$="cat=art"] { --pc: var(--brass-gold); }
+[data-pillar="fashion"], .pillar[href$="cat=fashion"] { --pc: var(--indigo); }
+[data-pillar="objects"], .pillar[href$="cat=objects"] { --pc: var(--laterite); }
+[data-pillar="craft"], .pillar[href$="cat=craft"] { --pc: var(--calabash); }
+[data-pillar="media"], .pillar[href$="cat=media"] { --pc: var(--obsidian); }
+.pillar-tabs button[data-pillar]:not([data-pillar="featured"])::before,
+.pillar-key a::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--pc); margin-right: 8px; }
+.pillar-tabs button[aria-selected="true"]::before { box-shadow: 0 0 0 2px var(--harmattan); }
+.pillar { border-top: 4px solid var(--pc); padding-top: 16px; }
+.pillar-mark { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #fff; border-radius: 14px; }
+.pillar-mark { min-width: 0; overflow: hidden; }
+.pillar-mark img { width: 38%; max-width: 190px; height: auto; }
+
+/* ---------- About: the symbol ---------- */
+.symbol-story { padding-top: 0; }
+.symbol-story .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.symbol-story .wrap > img { width: 100%; max-width: 460px; height: auto; justify-self: center; }
+.symbol-story h2 { margin-block: 14px 20px; }
+.symbol-story p:not(.eyebrow) { font-size: 18px; max-width: 58ch; margin-bottom: 16px; }
+.pillar-key { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 0; margin-top: 24px; }
+.pillar-key a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 500; }
+.pillar-key a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .symbol-story .wrap { grid-template-columns: 1fr; }
+  .symbol-story .wrap > img { max-width: 280px; }
+  .foot-logo img { width: 150px; }
+}

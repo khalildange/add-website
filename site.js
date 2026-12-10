@@ -203,8 +203,14 @@ window.EVENTS = [
 
     // Validate a field when the visitor leaves it, then live as they fix it.
     form.addEventListener('focusout', e => { const el = e.target; if (isLive(el) && (el.value || el.dataset.touched)) { el.dataset.touched = 1; check(el); } });
-    form.addEventListener('input', e => { const el = e.target; if (el.getAttribute('aria-invalid')) check(el); });
-    form.addEventListener('change', e => { const el = e.target; if (el.getAttribute('aria-invalid')) check(el); });
+    // Once the last highlighted field is fixed, the "check the highlighted fields" line goes too.
+    const recheck = e => {
+      if (!e.target.getAttribute('aria-invalid')) return;
+      check(e.target);
+      if (status?.classList.contains('err') && !form.querySelector('[aria-invalid]')) say('', true);
+    };
+    form.addEventListener('input', recheck);
+    form.addEventListener('change', recheck);
 
     form.addEventListener('submit', async ev => {
       ev.preventDefault();
@@ -293,14 +299,23 @@ window.EVENTS = [
     const at = () => { const x = track.scrollLeft; let best = 0; cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - track.offsetLeft - x) < Math.abs(cards[best].offsetLeft - track.offsetLeft - x)) best = i; }); return best; };
     const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
     const go = i => { const n = (i + cards.length) % cards.length; track.scrollTo({ left: cards[n].offsetLeft - track.offsetLeft, behavior: stillMotion ? 'auto' : 'smooth' }); };
-    const mark = () => { const i = atEnd() ? cards.length - 1 : at(); dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false')); };
+    const still = track.dataset.auto === 'off';
+    // Still rows show one dot per place the row can stop, and no controls at all when every card already fits
+    const lastStop = () => { const max = track.scrollWidth - track.clientWidth - 4; const i = cards.findIndex(c => c.offsetLeft - track.offsetLeft >= max); return i < 0 ? cards.length - 1 : i; };
+    const mark = () => {
+      if (!track.clientWidth) return; // hidden tab: measured when it opens
+      const last = still ? lastStop() : cards.length - 1, i = atEnd() ? last : at();
+      dots.forEach((d, k) => { d.setAttribute('aria-current', k === i ? 'true' : 'false'); if (still) d.hidden = k > last; });
+      if (still) nav.hidden = last === 0;
+    };
+    if (still && 'ResizeObserver' in window) new ResizeObserver(mark).observe(track);
     dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
     nav.querySelector('.prev').addEventListener('click', () => go(at() - 1));
     nav.querySelector('.next').addEventListener('click', () => go(atEnd() ? 0 : at() + 1));
     track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
     mark();
-    // Auto-advance every 5s while visible; pause on hover, focus or touch
-    if (stillMotion) return;
+    // Auto-advance every 5s while visible; pause on hover, focus or touch. data-auto="off" keeps the row still
+    if (stillMotion || still) return;
     let paused = false;
     ['mouseenter', 'focusin', 'touchstart'].forEach(ev => track.parentElement.addEventListener(ev, () => { paused = true; }, { passive: true }));
     ['mouseleave', 'focusout'].forEach(ev => track.parentElement.addEventListener(ev, () => { paused = false; }));
@@ -359,6 +374,38 @@ window.EVENTS = [
     window.addEventListener('load', queue);
     check();
     setTimeout(check, 400);
+  }
+
+  /* ---------- Hung pictures: each .wall-item opens as it comes into view ---------- */
+  window.openUp = (els, then) => {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('can-reveal');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in'); then?.(e.target); io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -10% 0px', threshold: .05 });
+    els.forEach(el => io.observe(el));
+  };
+
+  /* ---------- Mouse only: a "View" label follows the pointer over pictures inside [data-cursor] ---------- */
+  if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let pill, x = 0, y = 0, tx = 0, ty = 0, on = false, raf = 0;
+    const label = () => {
+      pill = document.querySelector('.cursor-pill');
+      if (!pill) { pill = document.createElement('div'); pill.className = 'cursor-pill'; pill.setAttribute('aria-hidden', 'true'); pill.textContent = 'View →'; document.body.append(pill); }
+      pill.hidden = false;
+    };
+    const move = () => { x += (tx - x) * .22; y += (ty - y) * .22; pill.style.transform = `translate3d(${x}px, ${y}px, 0)`; raf = on || Math.abs(tx - x) > .5 ? requestAnimationFrame(move) : 0; };
+    document.addEventListener('pointermove', e => {
+      const over = !!e.target.closest?.('[data-cursor] .wall-img');
+      if (!over && !on) return;
+      if (!pill) label();
+      tx = e.clientX; ty = e.clientY;
+      if (over && !on) { x = tx; y = ty; }
+      on = over; pill.classList.toggle('is-on', on);
+      if (on && !raf) raf = requestAnimationFrame(move);
+    }, { passive: true });
+    document.addEventListener('scroll', () => { on = false; pill?.classList.remove('is-on'); }, { passive: true });
   }
 
   /* ---------- Growth stages: draw the timeline and bring each stage in as it scrolls into view ---------- */

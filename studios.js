@@ -57,7 +57,7 @@ DD.DETAILS = {
     ] },
   'phantom-grey-dynamic-ltd': { founded: 2016, instagram: 'phantomgrey.ng',
     gallery: [
-      ['img/members/phantom-grey/meethaq-hotel.webp', 'Meethaq Hotel, design image', 'DfhNbLOPjon'],
+      ['img/members/phantom-grey/meethaq-hotel.webp', 'Meethaq Hotel, design image', 'DfhNbLOPjon', 'wide'],
       ['img/members/phantom-grey/ambiiflora-lounge.webp', 'Ambiiflora, lounge', 'Dcs3bprjLFn'],
       ['img/members/phantom-grey/ambiiflora-bed1.webp', 'Ambiiflora, bedroom', 'Dcs3bprjLFn'],
     ] },
@@ -75,21 +75,21 @@ DD.DETAILS = {
   'by-ngogo': { instagram: 'by_ngogo', cover: 'img/members/by-ngogo/ambiiflora-lounge.webp',
     gallery: [
       ['img/members/by-ngogo/emirs-palace-bida.webp', "The Emir's Palace, Bida, Niger State", 'Dd1TN1GDvVl'],
-      ['img/members/by-ngogo/garden-retreat.webp', 'Garden retreat: rattan, wood and greenery', 'C-7sndWATcS'],
+      ['img/members/by-ngogo/garden-retreat.webp', 'Garden retreat: rattan, wood and greenery', 'C-7sndWATcS', 'wide'],
       ['img/members/by-ngogo/ambiiflora-lounge.webp', 'Ambiiflora Residences, lounge', 'DctBd0djoS8'],
       ['img/members/by-ngogo/ibn-tulun-mosque.webp', 'Ibn Tulun Mosque, Cairo', 'DdjMiu6DrNv'],
-      ['img/members/by-ngogo/outdoor-lounge.webp', 'Outdoor lounge', 'C-7sDyeAwav'],
+      ['img/members/by-ngogo/outdoor-lounge.webp', 'Outdoor lounge', 'C-7sDyeAwav', 'wide'],
       ['img/members/by-ngogo/ambiiflora-bedroom.webp', 'Ambiiflora Residences, bedroom', 'DctB_ucjhYA'],
     ] },
   'studio-ator': { instagram: 'studio.ator',
-    // gallery: [image, caption, Instagram post id]
+    // gallery: [image, caption, Instagram post id, shape]. Shape is 'wide' or 'square'; leave it out for upright photos
     gallery: [
-      ['img/members/studio-ator/dining-room.webp', 'Dining room', 'DdRQWysCNHS'],
-      ['img/members/studio-ator/living-room.webp', 'Living room', 'DcloiXyCJ0Q'],
-      ['img/members/studio-ator/staircase.webp', 'Staircase and landing', 'DctApIQiFmK'],
+      ['img/members/studio-ator/dining-room.webp', 'Dining room', 'DdRQWysCNHS', 'wide'],
+      ['img/members/studio-ator/living-room.webp', 'Living room', 'DcloiXyCJ0Q', 'wide'],
+      ['img/members/studio-ator/staircase.webp', 'Staircase and landing', 'DctApIQiFmK', 'square'],
       ['img/members/studio-ator/bedroom.webp', 'Bedroom', 'DZkiY8mCO8F'],
-      ['img/members/studio-ator/kitchen.webp', 'Kitchen and dining', 'DWmoz-yCCIP'],
-      ['img/members/studio-ator/vanity.webp', 'Bathroom vanity', 'DZkgdJLiGaB'],
+      ['img/members/studio-ator/kitchen.webp', 'Kitchen and dining', 'DWmoz-yCCIP', 'wide'],
+      ['img/members/studio-ator/vanity.webp', 'Bathroom vanity', 'DZkgdJLiGaB', 'square'],
     ] },
 };
 
@@ -113,7 +113,7 @@ DD.coverPic = s => DD.cover(s)
   : DD.pic(s, 'square');
 // DD.card(s) shows the logo; DD.card(s, true) shows a project photo with a logo badge.
 DD.card = (s, withCover) => `
-  <article class="studio">
+  <article class="studio" data-pillar="${s.cat}">
     <a class="frame" href="${DD.url(s)}" tabindex="-1" aria-hidden="true">${withCover === true ? DD.coverPic(s) : DD.pic(s, 'square')}</a>
     <div class="studio-body">
       <div class="meta"><b>${DD.esc(s.discipline || DD.CATS[s.cat])}</b>${s.tier && s.tier !== 'studio' ? `<span class="badge ${s.tier}">${DD.TIERS[s.tier]}</span>` : ''}</div>
@@ -123,6 +123,46 @@ DD.card = (s, withCover) => `
       <div class="studio-foot"><span>${DD.esc(DD.place(s))}</span><a href="${DD.url(s)}">View profile →</a></div>
     </div>
   </article>`;
+
+/* ---------- Open pillars: the "Founding spots open" card (homepage and directory) ---------- */
+// Who each pillar is for (from DD.CAT_INFO), shown on pillars that have no members yet.
+DD.WHO = {
+  architecture: ['Architecture firms', 'Landscape architects', 'Urban designers'],
+  interiors: ['Interior designers', 'Lighting', 'Finishing specialists', 'Fit-out firms'],
+  fashion: ['Fashion houses', 'Modest fashion', 'Accessories', 'Textile designers', 'Weavers'],
+  objects: ['Furniture makers', 'Product designers', 'Ceramicists', 'Metalworkers', 'Lighting makers'],
+  craft: ['Dyers', 'Brass & glass workers', 'Leatherworkers', 'Carvers', 'Craft guilds'],
+  art: ['Painters', 'Sculptors', 'Mixed-media & textile artists', 'Galleries & curators', 'Printmakers & fabricators', 'Art advisors'],
+  media: ['Editorial', 'Photography', 'Film', 'Branding', 'Social media studios', 'Event producers']
+};
+// Who ADD is looking for in each pillar that has no members yet (shown on its "Founding spots open" card)
+DD.PITCH = {
+  objects: 'We\'re looking for furniture makers, product designers, ceramicists and metalworkers whose pieces belong in Nigerian homes, hotels and offices. The first makers in will shape this pillar.',
+  craft: 'We\'re looking for dyers, brass and glass workers, leatherworkers, carvers and craft guilds keeping Nigerian techniques alive, ready to work alongside today\'s designers.',
+  media: 'We\'re looking for editorial, photography, film, branding and event studios who can tell the story of Nigerian design as ADD takes shape.'
+};
+// The empty plinth on "Founding spots open" cards, drawn like a blueprint
+DD.PLINTH = `<svg class="bp-plinth" viewBox="0 0 240 300" aria-hidden="true">
+  <path class="bp-arch" d="M44 214V116a76 76 0 0 1 152 0v98"/>
+  <path class="bp-solid" d="M70 196l50-18 50 18-50 18zM70 196v62l50 18v-62M170 196v62l-50 18"/>
+  <path class="bp-dim" d="M44 24H196M44 18v12M196 18v12M216 40V214M210 40h12M210 214h12"/>
+  <path class="bp-cross" d="M120 112v24M108 124h24"/></svg>`;
+DD.openCard = k => `<div class="bp" data-accent="${k}">
+  <span class="bp-x" aria-hidden="true"></span>
+  <div class="bp-copy">
+    <p class="bp-meta">Pillar 0${Object.keys(DD.CATS).indexOf(k) + 1} / 07 · Founding spots open</p>
+    <p class="bp-title">Claim a founding spot in <em>${DD.esc(DD.CATS[k])}.</em></p>
+    <p class="bp-lede">${DD.PITCH[k] || DD.esc(DD.CAT_INFO[k] || '')}</p>
+    <p class="bp-who">Who it's for</p>
+    <ul class="tags">${DD.WHO[k].map(t => `<li>${t}</li>`).join('')}</ul>
+    <div class="cta-row bp-ctas">
+      <a class="btn solid" href="membership.html"><span aria-hidden="true">+</span> Claim a founding spot</a>
+      <a class="bp-link" href="contact.html?topic=membership">Questions? Talk to us</a>
+    </div>
+    <p class="bp-note">Founding membership launches in 2027.</p>
+  </div>
+  ${DD.PLINTH}
+</div>`;
 
 DD.rank = s => ({ patron: 2, studio: 1, maker: 1 })[s.tier] || 0;
 

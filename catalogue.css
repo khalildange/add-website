@@ -36,7 +36,7 @@
 
 /* ---------- Shared type and rhythm ---------- */
 .ed h1 em, .ed h2 em, .ed h3 em {
-  font-family: var(--editorial); font-style: italic; font-weight: 400; letter-spacing: -.035em; text-transform: lowercase;
+  font-family: var(--editorial); font-style: italic; font-weight: 400; letter-spacing: -.035em;
 }
 .ed main .section { padding-block: clamp(64px, 9vw, 136px); background-image: none; }
 .ed .eyebrow, .ed .dx-eyebrow, .ed .foot-h {
@@ -150,7 +150,7 @@
   background-repeat: no-repeat; }
 .bp-copy { display: grid; gap: 14px; justify-items: start; }
 .bp-meta, .bp-who, .bp-note { font: 500 12px/1.5 var(--mono); color: var(--muted); }
-.bp-title { font-family: var(--poster); font-size: clamp(30px, 3.2vw, 46px); line-height: 1.08; text-transform: lowercase; }
+.bp-title { font-family: var(--poster); font-size: clamp(30px, 3.2vw, 46px); line-height: 1.08; }
 .bp-title em { font-family: var(--editorial); font-style: italic; letter-spacing: -.03em; font-size: 1.06em; }
 .bp-lede { max-width: 54ch; }
 .bp-who { margin-top: 6px; }
@@ -293,7 +293,6 @@
 .rows li > div { display: grid; gap: 8px; align-content: start; }
 .rows p { font-size: 17px; line-height: 1.6; max-width: 58ch; }
 .inner .rows h3 { font-family: var(--editorial); font-weight: 400; font-size: clamp(27px, 2.6vw, 38px); line-height: 1.12; letter-spacing: -.015em; }
-.inner .rows h3 .add-mark { font-weight: 400; }
 .rows li.now { box-shadow: inset 0 3px 0 var(--accent); }
 .inner .districts :is(.split-tag, .split-body, .rows li) { border-color: var(--hair-light); }
 .inner .districts :is(.split-n, .split-tag .eyebrow) { color: var(--sahel); }
@@ -320,7 +319,6 @@
 .statement { font-family: var(--editorial); font-size: clamp(25px, 2.7vw, 40px); line-height: 1.32; letter-spacing: -.015em; }
 .statement p + p { margin-top: .8em; }
 .statement a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.statement .add-mark { font-weight: 400; }
 .inner .contact h2 { margin-block: 14px 18px; font-size: clamp(40px, 4.6vw, 70px); line-height: 1.02; }
 .inner .contact .lede { max-width: 40ch; }
 .ed main .profile-about.section { padding-block: clamp(48px, 6vw, 88px); }
@@ -375,6 +373,8 @@
 .ed .enquiry .step-bar li { border-top-width: 1px; font: 500 12px var(--mono); }
 .ed .enquiry .step-bar li.now { box-shadow: inset 0 3px 0 var(--kola); }
 .ed .enquiry .step-bar li span { font-family: var(--mono); }
+/* Phones: only the current step shows its name, the others show their number */
+@media (max-width: 600px) { .ed .enquiry .step-bar li:not(.now) { font-size: 0; } }
 
 /* Contact and Join: guidance on the left, the form on the right */
 .inner .contact-info { gap: 0; }
@@ -434,16 +434,14 @@ header.site .btn[aria-current="page"], .ed header.site .header-actions .btn[aria
 .inner :is(.programme h3, .tier h3, .stages h3, .dx-timeline h3, .steps h3, .event h3, .event-card h3, .fit-result h3, .pillar h3, .dir-empty h3, .district-list .name, .form-section) {
   font-family: var(--editorial); font-weight: 400; letter-spacing: -.015em; line-height: 1.12;
 }
-.inner :is(.programme h3, .tier h3, .stages h3, .dx-timeline h3, .steps h3, .event h3, .event-card h3, .fit-result h3, .district-list .name, .form-section) .add-mark { font-weight: 400; }
 .inner :is(.tier h3, .stages h3, .dx-timeline h3, .steps h3, .event h3, .fit-result h3) { font-size: clamp(27px, 2.4vw, 36px); }
 .inner .programme h3 { font-size: clamp(30px, 3.2vw, 46px); }
 .inner .pillar h3, .inner .event-card h3 { font-size: 27px; }
-.inner :is(.n, .steps span, .stage-when, .dx-when, .crumbs, .ec-tba, .dir-count, .sq-rotation span, .district-list .tag, .district-list .count, .work-gallery figcaption, .faq-list summary::after) { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none; }
+.inner :is(.n, .steps li > span, .stage-when, .dx-when, .crumbs, .ec-tba, .dir-count, .sq-rotation span, .district-list .tag, .district-list .count, .work-gallery figcaption, .faq-list summary::after) { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0; text-transform: none; }
 .inner :is(dt, .event time small, .ec-date small, .stat-strip span, form.enquiry label) { letter-spacing: .04em; }
 .inner :is(dt, .event time small, .ec-date small, .stat-strip span) { font-family: var(--mono); font-weight: 500; font-size: 12px; }
-.inner :is(.event time, .ec-date b, .sq-when b) { font-family: var(--poster); font-weight: 400; letter-spacing: 0; text-transform: lowercase; }
+.inner :is(.event time, .ec-date b, .sq-when b) { font-family: var(--poster); font-weight: 400; letter-spacing: 0; }
 .inner .purpose { max-width: 30ch; padding: 0; border: 0; font-family: var(--editorial); font-size: clamp(30px, 3.7vw, 56px); line-height: 1.18; letter-spacing: -.02em; }
-.inner .purpose .add-mark { font-weight: 400; }
 
 /* ---------- Square edges and hairlines in place of rounded panels ---------- */
 .inner :is(.tier, .fit-box, .fit-choices button, .event-card, .sq, .coming-soon, .pillar-mark, .art, .logo-tile, .work-gallery img, .work-gallery a, .programme .art, .tags li, .checks label, .fn-row, .fn-row input, .fn-row button) { border-radius: 2px; }
@@ -464,8 +462,6 @@ header.site .btn[aria-current="page"], .ed header.site .header-actions .btn[aria
 /* Later stages stay readable: they were faded below the contrast minimum */
 .inner .section:not(.districts) .stages li, .inner .stages-anim.in-view li { opacity: 1 !important; }
 
-.ed em .add-mark { font: inherit; }
-.inner .steps .add-mark { font: inherit; font-weight: 600; color: inherit; }
 .inner .event-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
 .inner #studios { padding-top: clamp(48px, 6vw, 88px); }
 .inner .article-body { padding-bottom: 0; }
@@ -564,7 +560,8 @@ header.site .btn[aria-current="page"], .ed header.site .header-actions .btn[aria
   .hang, .hang-upright { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .hang-upright { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .hang-col { display: contents; }
-  .hang-upright .wall-cap { gap: 4px 10px; font-size: 14px; flex-wrap: wrap; }
+  .hang-upright .wall-cap { gap: 10px; font-size: 14px; align-items: flex-start; }
+  .hang-upright .wall-meta { flex: none; height: 1.5em; }
   .inner #pillars.slider > .pillar { flex-basis: 82%; }
   .inner #pillars.slider::after { content: ""; flex: 0 0 calc(18% - 24px); }
 }

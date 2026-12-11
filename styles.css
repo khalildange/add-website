@@ -403,7 +403,7 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 .about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); font-size: 18px; line-height: 1.6; opacity: .9; }
 .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
 .steps li { border-top: 1px solid var(--ink); padding-top: 18px; display: grid; gap: 10px; align-content: start; }
-.steps span { font-size: 13px; color: var(--clay); }
+.steps li > span { font-size: 13px; color: var(--clay); }
 .steps p { color: var(--muted); }
 .steps-tight { grid-template-columns: 1fr; gap: 22px; }
 /* events */
@@ -495,7 +495,8 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 .tier h3 { font-size: 30px; }
 .tier .tier-who { color: var(--muted); font-size: 15px; }
 .tier ul { list-style: none; display: grid; gap: 8px; font-size: 15px; border-top: 1px solid var(--line); padding-top: 14px; margin-bottom: 8px; }
-.tier li::before { content: "✦"; color: var(--clay); margin-right: 8px; font-size: 11px; }
+.tier li { position: relative; padding-left: 17px; }
+.tier li::before { content: "✦"; position: absolute; left: 0; color: var(--clay); font-size: 11px; }
 .tier .btn { margin-top: auto; align-self: flex-start; }
 .tier-patron { background: var(--green); color: var(--paper); border-color: var(--green); }
 .tier-patron .eyebrow, .tier-patron .tier-who { color: rgba(243,238,229,.75); }
@@ -559,7 +560,7 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 .districts .district-list li a:hover { color: var(--clay); }
 .marquee i { color: var(--clay); }
 .logo .wordmark small { color: var(--clay-text); }
-.eyebrow.clay, .card .meta b, .studio .meta b, .steps span, .pillar .n, .programme-body .n,
+.eyebrow.clay, .card .meta b, .studio .meta b, .steps li > span, .pillar .n, .programme-body .n,
 .n, .stages li.now .stage-when, .section:not(.districts) .stages li.now .stage-when, .soon-tag { color: var(--clay-text); }
 .districts .n, .districts .stages .stage-when { color: inherit; }
 .districts .stages li.now .stage-when { color: var(--ochre); }
@@ -764,7 +765,7 @@ body > main { flex: 1 0 auto; }
   .project-pager { grid-template-columns: 1fr; }
   .project-pager a.next { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; text-align: left; }
 }
-.districts .steps span, .on-dark-steps span { color: var(--ochre); }
+.districts .steps li > span, .on-dark-steps span { color: var(--ochre); }
 .enquiry .check { flex-wrap: wrap; }
 .enquiry .check > span:not(.field-error) { flex: 1; min-width: 0; }
 /* The header's blur creates a containing block that traps the fixed mobile panel; drop it while the menu is open. */
@@ -1102,7 +1103,7 @@ a:hover .zoom { transform: scale(1.012); }
 /* Bands */
 .districts, .member-band, .topbar, .tier-patron, .badge.patron { background: var(--ng-deep); border-color: var(--ng-deep); }
 .districts h2 em, .member-band h2 em, .tier-patron h3 em { color: var(--on-green); }
-.districts .stages li.now .stage-when, .districts .steps span, .on-dark-steps span, .tier-patron li::before { color: var(--on-green); }
+.districts .stages li.now .stage-when, .districts .steps li > span, .on-dark-steps span, .tier-patron li::before { color: var(--on-green); }
 .districts .lede, .on-dark-lede, .districts .stages p { color: #dcdcd2; }
 .districts .stages li { border-color: rgba(255,255,255,.22); }
 .happening, .page-head { background: var(--ng-tint); }
@@ -2052,14 +2053,6 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
 /* The wavy top edges stay plain (solid band colour, no pattern) */
 .curve-top::before { background-image: none; }
 
-/* ---------- "ADD" in its own typeface wherever it appears (spans added by site.js) ----------
-   Only the font changes: colour and background follow the surrounding text.
-   Playfair Display is loaded (just the letters A and D) by a <link> in every page head (build.py). */
-.add-mark {
-  font-family: "Playfair Display", var(--serif), Georgia, serif; font-style: normal; font-weight: 800;
-  font-size: 1em; letter-spacing: .02em; line-height: 1; white-space: nowrap;
-}
-
 /* ---------- "A district without walls": dark editorial layout (intro + stats, then a dotted timeline) ---------- */
 .dx-grow {
   --dx-gold: var(--yellow); --dx-gold-line: rgba(196, 154, 69, .45); --dx-text: rgba(247, 245, 238, .8);
@@ -2140,7 +2133,7 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
 .news-form input:focus-visible, .news-form button:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
 
 /* Buttons space their pieces 8px apart; pull a marked "ADD" back to a normal word space */
-.btn .add-mark { margin-inline: -4px; }
+.btn .add-mark { margin-inline: -2px -4px; }
 
 /* ==========================================================================
    ADD brand colours and type (Dec 2026). Loaded last, so it wins over the
@@ -2169,7 +2162,7 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
   --on-forest: var(--harmattan); --on-forest-muted: rgba(245, 239, 228, .84); --forest-line: rgba(245, 239, 228, .2);
   --card-shadow: 0 18px 34px -22px rgba(62, 42, 28, .38);
 
-  /* Two typefaces: Anton for headlines (always lowercase), Fira Sans for the rest */
+  /* Two typefaces: Anton for headlines (sentence case, as written), Fira Sans for the rest */
   --poster: "Anton", "Arial Narrow", Impact, sans-serif;
   --display: "Fira Sans", system-ui, sans-serif;
   --sans: "Fira Sans", system-ui, sans-serif;
@@ -2178,7 +2171,7 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
 
 /* ---------- Type ---------- */
 h1, h2, .foot-word, .st-title, .dx-stats dd, .stat-strip b, .ticker span, .hero-mark, .ms-title, .pp-open-title {
-  font-family: var(--poster); font-weight: 400; letter-spacing: 0; text-transform: lowercase;
+  font-family: var(--poster); font-weight: 400; letter-spacing: 0;
 }
 h1, h2 { line-height: 1.08; }
 h1 { font-size: clamp(46px, 7.4vw, 108px); }
@@ -2191,12 +2184,20 @@ main h2 em { background: none; padding: 0; }
 .hero-xl h1 em, .hero-xl em, .districts h2 em, .member-band h2 em, .tier-patron h3 em { color: var(--brass-light); }
 h3, h4 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; }
 .founders-quote blockquote, .purpose { font-family: var(--sans); font-style: normal; font-weight: 400; letter-spacing: -.01em; }
-/* "ADD": lowercase Anton inside headlines, SemiBold Fira Sans in running text */
-.add-mark { font-family: inherit; font-weight: 600; letter-spacing: 0; }
-h1 .add-mark, h2 .add-mark, .st-title .add-mark, .ms-title .add-mark, .pp-open-title .add-mark, .foot-word .add-mark { font-weight: 400; }
+/* "ADD" stands out like the accent word in a headline ("month."): Playfair Display italic in the accent
+   colour, wherever it is written. Green on light, gold on dark; on gold bands and in buttons it keeps the
+   text colour so it stays readable. site.js adds the span; the head loads only the letters A and D (build.py) */
+.add-mark { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 700; color: var(--usuma); letter-spacing: .01em; line-height: 0; text-transform: none; white-space: nowrap; }
+:is(.districts, .tier-patron) .add-mark { color: #efd193; }   /* lighter gold: small text on green */
+:is(.news-band, .member-band, .districts h2) .add-mark { color: var(--brass-light); }
+:is(.newsletter:not(.news-band), .join-bar, .btn) .add-mark { color: inherit; }
+/* Headlines: lighter weight, and about 20% larger to match the height of Anton's capitals */
+:is(h1, h2, .home .story-stages h3, .home .pv-intro h3) .add-mark { font-weight: 500; font-size: 1.2em; }
+:is(h1, h2) em .add-mark { font-size: 1em; }
+.nav-menu a span.add-mark { color: var(--usuma); font-size: 1em; }
 
 /* Large outlined "add" behind the page headers */
-.hero-mark, .hero-xl > .hero-xl-media.art::after { font-family: var(--poster); font-weight: 400; letter-spacing: 0; text-transform: lowercase; }
+.hero-mark, .hero-xl > .hero-xl-media.art::after { font-family: var(--poster); font-weight: 400; letter-spacing: 0; }
 
 /* ---------- Primary logo: the approved artwork, never under 120px wide ---------- */
 .logo img { width: 120px; height: auto; border-radius: 0; }

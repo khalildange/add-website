@@ -8,7 +8,7 @@
 .ed-hero { overflow: clip; }
 .eh-grid { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: 28px; }
 .eh-copy { position: relative; z-index: 3; }
-.eh-copy h1 { font-size: clamp(52px, 7.5vw, 124px); line-height: 1; margin: 18px 0 24px; }
+.eh-copy h1 { font-size: clamp(52px, 7.5vw, 116px); line-height: 1; margin: 18px 0 24px; }
 .eh-copy h1 em { display: block; font-size: 1.06em; line-height: 1.02; white-space: nowrap; }
 .eh-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; margin-top: clamp(24px, 2.6vw, 36px); }
 .eh-go { min-height: 56px; padding-inline: 28px; font-size: 17px; }
@@ -311,4 +311,5 @@
   .eh-thumbs img:nth-child(4) { display: none; }
   .join-bar { padding: 28px 20px; }
   .home .join-bar .btn { padding-inline: 14px; font-size: 16px; justify-content: center; white-space: nowrap; }
+  @media (max-width: 340px) { .home .join-bar .btn { font-size: 15px; } }
 }

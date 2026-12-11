@@ -58,6 +58,8 @@ window.EVENTS = [
   /* ---------- Navigation: dropdowns + mobile panel ---------- */
   const toggle = document.querySelector('.menu-toggle'), nav = document.getElementById('nav');
   const triggers = $$('.nav-trigger');
+  // Escape (or a second click) also closes a menu the mouse is resting on; it opens on hover again once the mouse has left
+  const dismiss = t => { const g = t.closest('.nav-group'); if (!g.matches(':hover')) return; g.classList.add('is-dismissed'); g.addEventListener('mouseleave', () => g.classList.remove('is-dismissed'), { once: true }); };
   const closeMenus = except => triggers.forEach(t => { if (t !== except) t.setAttribute('aria-expanded', 'false'); });
   triggers.forEach(t => {
     t.addEventListener('click', e => {
@@ -65,6 +67,7 @@ window.EVENTS = [
       const open = t.getAttribute('aria-expanded') !== 'true';
       closeMenus(t);
       t.setAttribute('aria-expanded', open);
+      if (open) t.closest('.nav-group').classList.remove('is-dismissed'); else dismiss(t);
     });
   });
   document.addEventListener('click', e => { if (!e.target.closest('.nav-group')) closeMenus(); });
@@ -86,6 +89,8 @@ window.EVENTS = [
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     const openTrigger = triggers.find(t => t.getAttribute('aria-expanded') === 'true');
+    const hovered = triggers.find(t => t.closest('.nav-group').matches(':hover'));
+    if (hovered) dismiss(hovered);
     if (openTrigger) { closeMenus(); openTrigger.focus(); }
     else if (nav?.classList.contains('open')) { setPanel(false); toggle.focus(); }
   });
@@ -137,7 +142,7 @@ window.EVENTS = [
   const showError = (el, msg) => {
     const host = el.closest('label') || el.parentElement;
     let err = host.querySelector(':scope > .field-error');
-    if (!msg) { el.removeAttribute('aria-invalid'); err?.remove(); return true; }
+    if (!msg) { el.removeAttribute('aria-invalid'); if (err) { el.removeAttribute('aria-describedby'); err.remove(); } return true; }
     if (!err) {
       err = document.createElement('span'); err.className = 'field-error';
       err.id = (el.id || el.name) + '-err-' + Math.random().toString(36).slice(2, 6);
@@ -191,6 +196,9 @@ window.EVENTS = [
     };
   };
 
+  // ADD's address, or nothing while it is still the placeholder: never send visitors to an inbox that doesn't exist
+  const inbox = /example\.com$/.test(SITE.email || '') ? '' : SITE.email;
+
   /* ---------- Forms: <form data-form data-subject="..." [data-to="..."]> with a [data-status] element ---------- */
   window.wireForms = (root = document) => $$('form[data-form]', root).forEach(form => {
     if (form.dataset.wired) return;
@@ -235,13 +243,16 @@ window.EVENTS = [
           say(form.dataset.success || 'Thank you. Your message has been sent.', true);
           status?.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
         } catch (e) {
-          say(`Sorry, that didn't send. Please try again, or email ${SITE.email}.`, false);
+          say(`Sorry, that didn't send. Please try again${inbox ? `, or email ${inbox}` : ' in a few minutes'}.`, false);
         } finally { btn.disabled = false; btn.classList.remove('is-loading'); }
+      } else if (!form.dataset.to && !inbox) {
+        // Neither a form service nor an address is set: say so, and keep what the visitor typed
+        say("Sorry, this form isn't connected yet, so nothing was sent. Please check back soon.", false);
       } else {
         // No form service yet: open the visitor's email app with the message filled in.
         const body = [...data.entries()].filter(([, v]) => typeof v === 'string' && v.trim())
           .map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`).join('\n');
-        location.href = `mailto:${form.dataset.to || SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body + '\n\n(Sent via ADD, Abuja Design District)')}`;
+        location.href = `mailto:${form.dataset.to || inbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body + '\n\n(Sent via ADD, Abuja Design District)')}`;
         say('Your email app should open with your message ready to send.', true);
       }
     });

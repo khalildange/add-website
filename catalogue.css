@@ -223,6 +223,8 @@
   .ed footer.site .foot-grid > div:not(.foot-about) { padding: 20px 0 16px; border-left: 0; border-top: 1px solid var(--hair); }
   .ed .foot-grid .foot-h { margin-bottom: 4px; }
   .ed .foot-bottom { flex-direction: column; gap: 0; padding-block: 12px 24px; text-wrap: balance; }
+  .ed .foot-dot { display: none; }
+  .ed .foot-links { display: block; }
 }
 
 /* ==========================================================================

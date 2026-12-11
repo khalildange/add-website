@@ -31,12 +31,16 @@
 <!-- meta:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Cardo:ital@0;1&amp;family=Fira+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&amp;text=AD&amp;display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero/abuja-aerial.webp" fetchpriority="high">
+<!-- fonts:start -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Cardo:ital@0;1&amp;family=Fira+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Cardo:ital@0;1&amp;family=Fira+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&amp;text=AD&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&amp;text=AD&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Cardo:ital@0;1&amp;family=Fira+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&amp;text=AD&amp;display=swap"></noscript>
+<!-- fonts:end -->
 <link rel="stylesheet" href="styles.css?v=98de6de6">
 <link rel="stylesheet" href="catalogue.css?v=fd20e9a6">
-<link rel="stylesheet" href="home.css?v=896d1984">
+<link rel="stylesheet" href="home.css?v=cab21656">
 </head>
 <body class="ed home">
 
@@ -44,7 +48,7 @@
 <div class="topbar"><div class="wrap"><span>Launching in 2027 · Abuja</span><span aria-hidden="true">9.07° N, 7.39° E</span></div></div>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="ADD, Abuja Design District, home"><img src="img/add-logo.webp" alt="" width="120" height="64"></a>
+    <a class="logo" href="index.html" aria-label="ADD, Abuja Design District, home"><img src="img/add-logo.webp" srcset="img/sized/360/add-logo.webp 360w, img/sized/540/add-logo.webp 540w, img/add-logo.webp 712w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(180px * 0.6), (max-width: 760px) calc(180px * 1.0), calc(180px * 1.0)" data-fit="180px|180px|1.87" alt="" width="120" height="64"></a>
     <nav class="main" id="nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-group"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-members">Members</button><div class="nav-menu" id="menu-members"><ul><li><a href="directory.html"><b>Directory</b><span>Find members across the seven pillars</span></a></li><li><a href="projects.html"><b>Projects</b><span>Work by ADD members</span></a></li><li><a href="abuja.html"><b>The District</b><span>Abuja and what's coming to the District</span></a></li><li><a href="membership.html"><b>Membership</b><span>Tiers and how to join</span></a></li></ul></div></li>
@@ -81,22 +85,23 @@
 
       <div class="eh-stage" id="hero-stage">
         <div class="eh-portal">
-          <!-- Silent clip (no sound track). Phones get a smaller file. The still poster shows first; site.js starts the clip only after the page has loaded (and never for reduced motion or data saver). -->
-          <video class="hero-video" muted loop playsinline preload="none" poster="img/hero/abuja-aerial.webp" aria-hidden="true">
+          <!-- Silent clip (no sound track). Phones get a smaller file. The still picture behind it shows first; site.js starts the clip only after the page has loaded (and never for reduced motion or data saver). -->
+          <img class="portal-still" src="img/hero/abuja-aerial.webp" srcset="img/sized/360/hero/abuja-aerial.webp 360w, img/sized/540/hero/abuja-aerial.webp 540w, img/sized/720/hero/abuja-aerial.webp 720w, img/hero/abuja-aerial.webp 1080w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(76vw * 0.6), (max-width: 760px) calc(76vw * 1), calc(400px * 1)" data-fit="76vw|400px|0.6" alt="" width="1080" height="1920" fetchpriority="high">
+          <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true">
             <source data-src="img/hero/abuja-aerial-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
             <source data-src="img/hero/abuja-aerial.mp4" type="video/mp4">
           </video>
         </div>
         <a class="eh-card eh-card-a" href="studio.html?s=by-ngogo" data-pillar="architecture">
-          <img src="img/members/by-ngogo/emirs-palace-bida.webp" alt="The Emir's Palace, Bida, photographed by By Ngogo" width="1080" height="1440">
+          <img src="img/members/by-ngogo/emirs-palace-bida.webp" srcset="img/sized/360/members/by-ngogo/emirs-palace-bida.webp 360w, img/sized/540/members/by-ngogo/emirs-palace-bida.webp 540w, img/sized/720/members/by-ngogo/emirs-palace-bida.webp 720w, img/members/by-ngogo/emirs-palace-bida.webp 1080w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(31vw * 0.6), (max-width: 760px) calc(31vw * 1), calc(190px * 1)" data-fit="31vw|190px|0.8" alt="The Emir's Palace, Bida, photographed by By Ngogo" width="1080" height="1440">
           <span class="eh-cap"><b>By Ngogo</b><span>Architecture</span></span>
         </a>
         <a class="eh-card eh-card-b" href="studio.html?s=studio-ator" data-pillar="interiors">
-          <img src="img/members/studio-ator/living-room.webp" alt="Panelled living room in soft neutrals by Studio ATÓR" width="1600" height="844">
+          <img src="img/members/studio-ator/living-room.webp" srcset="img/sized/360/members/studio-ator/living-room.webp 360w, img/sized/540/members/studio-ator/living-room.webp 540w, img/sized/720/members/studio-ator/living-room.webp 720w, img/sized/1080/members/studio-ator/living-room.webp 1080w, img/members/studio-ator/living-room.webp 1600w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(71vw * 0.6), (max-width: 760px) calc(71vw * 1), calc(270px * 1)" data-fit="71vw|270px|2" alt="Panelled living room in soft neutrals by Studio ATÓR" width="1600" height="844">
           <span class="eh-cap"><b>Studio ATÓR</b><span>Interiors</span></span>
         </a>
         <a class="eh-card eh-card-c" href="studio.html?s=aw-clothiers" data-pillar="fashion">
-          <img src="img/members/aw-clothiers/runway-2.webp" alt="AW Clothiers runway look: a blue and green leaf-print kaftan with a matching head wrap" width="1024" height="1365">
+          <img src="img/members/aw-clothiers/runway-2.webp" srcset="img/sized/360/members/aw-clothiers/runway-2.webp 360w, img/sized/540/members/aw-clothiers/runway-2.webp 540w, img/sized/720/members/aw-clothiers/runway-2.webp 720w, img/members/aw-clothiers/runway-2.webp 1024w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(31vw * 0.6), (max-width: 760px) calc(31vw * 1.0), calc(170px * 1.0)" data-fit="31vw|170px|0.75" alt="AW Clothiers runway look: a blue and green leaf-print kaftan with a matching head wrap" width="1024" height="1365">
           <span class="eh-cap"><b>AW Clothiers</b><span>Fashion</span></span>
         </a>
         <div class="eh-seal" aria-hidden="true">
@@ -122,23 +127,23 @@
       <div class="section-head"><h2>Selected <em>work</em></h2><a href="directory.html">All members →</a></div>
       <div class="wall">
         <a class="wall-item wall-palace" href="studio.html?s=by-ngogo" data-pillar="architecture" data-cursor>
-          <span class="wall-img"><img src="img/members/by-ngogo/emirs-palace-bida.webp" alt="The Emir's Palace, Bida, photographed by By Ngogo" width="1080" height="1440" loading="lazy" decoding="async"></span>
+          <span class="wall-img"><img src="img/members/by-ngogo/emirs-palace-bida.webp" srcset="img/sized/360/members/by-ngogo/emirs-palace-bida.webp 360w, img/sized/540/members/by-ngogo/emirs-palace-bida.webp 540w, img/sized/720/members/by-ngogo/emirs-palace-bida.webp 720w, img/members/by-ngogo/emirs-palace-bida.webp 1080w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(92vw * 0.6), (max-width: 760px) calc(92vw * 1), calc(min(92vw, 830px) * 1)" data-fit="92vw|min(92vw, 830px)|2" alt="The Emir's Palace, Bida, photographed by By Ngogo" width="1080" height="1440" loading="lazy" decoding="async"></span>
           <span class="wall-cap"><span class="wall-meta">01 · Architecture</span><span class="wall-title">The Emir's Palace, Bida</span><span class="wall-by">By Ngogo</span></span>
         </a>
         <a class="wall-item wall-living" href="studio.html?s=studio-ator" data-pillar="interiors" data-cursor>
-          <span class="wall-img"><img src="img/members/studio-ator/living-room.webp" alt="Panelled living room in soft neutrals, with curved cream sofas and a sculptural pendant light, by Studio ATÓR" width="1600" height="844" loading="lazy" decoding="async"></span>
+          <span class="wall-img"><img src="img/members/studio-ator/living-room.webp" srcset="img/sized/360/members/studio-ator/living-room.webp 360w, img/sized/540/members/studio-ator/living-room.webp 540w, img/sized/720/members/studio-ator/living-room.webp 720w, img/sized/1080/members/studio-ator/living-room.webp 1080w, img/members/studio-ator/living-room.webp 1600w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(102vw * 0.6), (max-width: 760px) calc(102vw * 1), calc(clamp(432px, 47vw, 640px) * 1)" data-fit="102vw|clamp(432px, 47vw, 640px)|2" alt="Panelled living room in soft neutrals, with curved cream sofas and a sculptural pendant light, by Studio ATÓR" width="1600" height="844" loading="lazy" decoding="async"></span>
           <span class="wall-cap"><span class="wall-meta">02 · Interiors</span><span class="wall-title">Living room</span><span class="wall-by">Studio ATÓR</span></span>
         </a>
         <a class="wall-item wall-garden" href="studio.html?s=by-ngogo" data-pillar="architecture" data-cursor>
-          <span class="wall-img"><img src="img/members/by-ngogo/garden-retreat.webp" alt="Garden retreat with rattan, wood and greenery by By Ngogo" width="940" height="560" loading="lazy" decoding="async"></span>
+          <span class="wall-img"><img src="img/members/by-ngogo/garden-retreat.webp" srcset="img/sized/360/members/by-ngogo/garden-retreat.webp 360w, img/sized/540/members/by-ngogo/garden-retreat.webp 540w, img/sized/720/members/by-ngogo/garden-retreat.webp 720w, img/members/by-ngogo/garden-retreat.webp 940w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(90vw * 0.6), (max-width: 760px) calc(90vw * 1), calc(clamp(383px, 45vw, 605px) * 1)" data-fit="90vw|clamp(383px, 45vw, 605px)|2" alt="Garden retreat with rattan, wood and greenery by By Ngogo" width="940" height="560" loading="lazy" decoding="async"></span>
           <span class="wall-cap"><span class="wall-meta">03 · Interiors &amp; landscape</span><span class="wall-title">Garden retreat</span><span class="wall-by">By Ngogo</span></span>
         </a>
         <a class="wall-item wall-runway" href="studio.html?s=aw-clothiers" data-pillar="fashion" data-cursor>
-          <span class="wall-img wall-pair"><img src="img/members/aw-clothiers/runway.webp" alt="AW Clothiers runway look: an ivory kaftan with a copper floral print and swirl embroidery" width="1024" height="1365" loading="lazy" decoding="async"><img src="img/members/aw-clothiers/runway-2.webp" alt="AW Clothiers runway look: a blue and green leaf-print kaftan with a matching head wrap" width="1024" height="1365" loading="lazy" decoding="async"></span>
+          <span class="wall-img wall-pair"><img src="img/members/aw-clothiers/runway.webp" srcset="img/sized/360/members/aw-clothiers/runway.webp 360w, img/sized/540/members/aw-clothiers/runway.webp 540w, img/sized/720/members/aw-clothiers/runway.webp 720w, img/members/aw-clothiers/runway.webp 1024w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(46vw * 0.6), (max-width: 760px) calc(46vw * 1), calc(clamp(175px, 29.5vw, 396px) * 1)" data-fit="46vw|clamp(175px, 29.5vw, 396px)|2" alt="AW Clothiers runway look: an ivory kaftan with a copper floral print and swirl embroidery" width="1024" height="1365" loading="lazy" decoding="async"><img src="img/members/aw-clothiers/runway-2.webp" srcset="img/sized/360/members/aw-clothiers/runway-2.webp 360w, img/sized/540/members/aw-clothiers/runway-2.webp 540w, img/sized/720/members/aw-clothiers/runway-2.webp 720w, img/members/aw-clothiers/runway-2.webp 1024w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(46vw * 0.6), (max-width: 760px) calc(46vw * 1), calc(clamp(175px, 29.5vw, 396px) * 1)" data-fit="46vw|clamp(175px, 29.5vw, 396px)|2" alt="AW Clothiers runway look: a blue and green leaf-print kaftan with a matching head wrap" width="1024" height="1365" loading="lazy" decoding="async"></span>
           <span class="wall-cap"><span class="wall-meta">04 · Fashion</span><span class="wall-title">Runway looks</span><span class="wall-by">AW Clothiers</span></span>
         </a>
         <a class="wall-item wall-hotel" href="studio.html?s=phantom-grey-dynamic-ltd" data-pillar="architecture" data-cursor>
-          <span class="wall-img"><img src="img/members/phantom-grey/meethaq-hotel.webp" alt="Meethaq Hotel design image by Phantom Grey" width="1440" height="1000" loading="lazy" decoding="async"></span>
+          <span class="wall-img"><img src="img/members/phantom-grey/meethaq-hotel.webp" srcset="img/sized/360/members/phantom-grey/meethaq-hotel.webp 360w, img/sized/540/members/phantom-grey/meethaq-hotel.webp 540w, img/sized/720/members/phantom-grey/meethaq-hotel.webp 720w, img/sized/1080/members/phantom-grey/meethaq-hotel.webp 1080w, img/members/phantom-grey/meethaq-hotel.webp 1440w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(92vw * 0.6), (max-width: 760px) calc(92vw * 1), calc(clamp(342px, 61vw, 845px) * 1)" data-fit="92vw|clamp(342px, 61vw, 845px)|2" alt="Meethaq Hotel design image by Phantom Grey" width="1440" height="1000" loading="lazy" decoding="async"></span>
           <span class="wall-cap"><span class="wall-meta">05 · Architecture</span><span class="wall-title">Meethaq Hotel</span><span class="wall-by">Phantom Grey Dynamic Ltd</span></span>
         </a>
       </div>
@@ -237,7 +242,7 @@
   <div class="wrap">
     <div class="foot-grid no-follow">
       <div class="foot-about">
-        <a class="logo foot-logo" href="index.html" aria-current="page" aria-label="ADD, Abuja Design District, home"><img src="img/add-logo.webp" alt="" width="180" height="96"></a>
+        <a class="logo foot-logo" href="index.html" aria-current="page" aria-label="ADD, Abuja Design District, home"><img src="img/add-logo.webp" srcset="img/sized/360/add-logo.webp 360w, img/sized/540/add-logo.webp 540w, img/add-logo.webp 712w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(180px * 0.6), (max-width: 760px) calc(180px * 1.0), calc(180px * 1.0)" data-fit="180px|180px|1.87" alt="" width="180" height="96"></a>
         <p class="lede foot-lede">ADD brings together architecture, interiors, art, fashion and product design to showcase Nigerian creativity, support collaboration and connect creative businesses with opportunities.</p>
       </div>
       <div class="foot-explore"><h2 class="foot-h">Explore</h2><ul><li><a href="directory.html">Directory</a></li><li><a href="projects.html">Projects</a></li><li><a href="abuja.html">The District</a></li><li><a href="programmes.html">Programmes</a></li><li><a href="events.html">Events</a></li><li><a href="about.html">About</a></li></ul></div>
@@ -251,9 +256,9 @@
   </div>
 </footer>
 
-<script src="site.js?v=4dac4232"></script>
+<script src="site.js?v=28ee2672"></script>
 
-<script src="studios.js?v=709867f4"></script>
-<script src="home.js?v=fa63e922"></script>
+<script src="studios.js?v=8a4ec7e0"></script>
+<script src="home.js?v=e4bf556c"></script>
 </body>
 </html>

@@ -339,10 +339,10 @@ window.EVENTS = [
 
   /* ---------- Hero video: a still frame for reduced motion; pause when off screen to save battery ---------- */
   // The clip only starts downloading once the rest of the page has loaded, so the first view appears faster.
-  // Visitors with reduced motion or a data-saver setting just keep the still poster.
+  // Visitors with reduced motion, a data-saver setting or a 2G connection just keep the still picture.
   $$('.hero-video').forEach(v => {
     if (reduceMotion) { v.autoplay = false; v.pause(); return; }
-    if (navigator.connection && navigator.connection.saveData) return;
+    if (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType))) return;
     const start = () => {
       $$('source[data-src]', v).forEach(s => { s.src = s.dataset.src; s.removeAttribute('data-src'); });
       v.load();

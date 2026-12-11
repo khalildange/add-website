@@ -32,7 +32,9 @@
 .eh-portal { position: absolute; top: 16px; bottom: 0; left: 50%; width: min(70%, 400px); transform: translateX(-50%); border-radius: 999px 999px 0 0; background: var(--kola); }
 .eh-portal::before, .eh-portal::after { content: ""; position: absolute; inset: -10px -10px 0; border: 1px solid var(--kola); border-bottom: none; border-radius: inherit; opacity: .55; }
 .eh-portal::after { inset: -20px -20px 0; border-color: var(--brass-gold); opacity: 1; }
-.eh-portal video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; border-radius: inherit; }
+.eh-portal .portal-still { position: absolute; inset: 0; }
+.eh-portal video { position: relative; }
+.eh-portal video, .eh-portal .portal-still { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; border-radius: inherit; }
 .eh-card { position: absolute; z-index: 2; display: block; padding: 7px 7px 0; background: #fff; border: 1px solid var(--hair); box-shadow: 0 12px 30px rgba(28, 25, 23, .08); transform: translate3d(calc(var(--px) * var(--d) * 1px), calc(var(--py) * var(--d) * 1px), 0); transition: transform .5s var(--ease-out), border-color .3s; }
 .eh-card:hover, .eh-card:focus-visible { border-color: var(--brass-gold); z-index: 3; }
 .eh-card img { display: block; width: 100%; height: auto; object-fit: cover; }
@@ -53,7 +55,7 @@
 
 /* One entrance: the doorway opens, then the work is hung around it */
 @media (prefers-reduced-motion: no-preference) {
-  .eh-portal video { animation: portal-open 1.3s var(--ease-out) both; }
+  .eh-portal video, .eh-portal .portal-still { animation: portal-open 1.3s var(--ease-out) both; }
   .eh-card, .eh-seal { animation: hang .8s var(--ease-out) both .55s; }
   .eh-card-b { animation-delay: .68s; } .eh-card-c { animation-delay: .81s; } .eh-seal { animation-delay: .95s; }
 }

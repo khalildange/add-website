@@ -20,7 +20,7 @@
     const lead = { architecture: 'phantom-grey-dynamic-ltd' }; // whose photo best represents the pillar
     const m = members.find(s => s.slug === lead[k] && DD.cover(s)) || members.find(s => DD.cover(s));
     return m
-      ? `<figure class="pp-photo"><img src="${DD.esc(DD.cover(m))}" alt="Work by ${DD.esc(m.name)}" loading="lazy" decoding="async"><figcaption><a href="${DD.esc(DD.url(m))}">${DD.esc(m.name)}</a></figcaption></figure>`
+      ? `<figure class="pp-photo"><img src="${DD.esc(DD.cover(m))}"${DD.fit(DD.cover(m), '92vw', '430px', 4 / 3)} alt="Work by ${DD.esc(m.name)}" loading="lazy" decoding="async"><figcaption><a href="${DD.esc(DD.url(m))}">${DD.esc(m.name)}</a></figcaption></figure>`
       : `<div class="pillar-mark"><img src="img/pillars/${k}.svg" alt="" width="159" height="162" loading="lazy"></div>`;
   };
   tabs.innerHTML = keys.map((k, i) => { const n = byCat(k).length; return `<button type="button" role="tab" id="tab-${k}" data-pillar="${k}" aria-controls="panel-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"${n ? '' : ' class="is-open"'}><span class="pt-label">${label(k)}</span> <span class="pt-n${n ? '' : ' pt-open'}">${n ? n : 'Open'}</span>${n ? '' : '<span class="sr-only"> (founding spots open)</span>'}${n ? `<span class="sr-only">${n === 1 ? ' member' : ' members'}</span>` : ''}</button>`; }).join('');

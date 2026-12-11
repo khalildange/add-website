@@ -100,6 +100,44 @@ DD.url = s => `studio.html?s=${s.slug}`;
 
 DD.esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 DD.place = s => [s.area, s.city].filter(Boolean).join(', ');
+// Photo sizes, written by build.py: src: [width, height, [widths of the smaller copies in img/sized/]]
+DD.IMAGES = {
+  'img/members/aw-clothiers/embroidered-neckline.webp': [769, 1365, [360, 540]],
+  'img/members/aw-clothiers/embroidery-detail.webp': [769, 1365, [360, 540]],
+  'img/members/aw-clothiers/fringe-flower-embroidery.webp': [769, 1365, [360, 540]],
+  'img/members/aw-clothiers/lace-applique-sleeve.webp': [769, 1365, [360, 540]],
+  'img/members/aw-clothiers/runway-2.webp': [1024, 1365, [360, 540, 720]],
+  'img/members/aw-clothiers/runway.webp': [1024, 1365, [360, 540, 720]],
+  'img/members/by-ngogo/ambiiflora-bedroom.webp': [1080, 1439, [360, 540, 720]],
+  'img/members/by-ngogo/ambiiflora-lounge.webp': [1080, 1440, [360, 540, 720]],
+  'img/members/by-ngogo/emirs-palace-bida.webp': [1080, 1440, [360, 540, 720]],
+  'img/members/by-ngogo/garden-retreat.webp': [940, 560, [360, 540, 720]],
+  'img/members/by-ngogo/ibn-tulun-mosque.webp': [1080, 1445, [360, 540, 720]],
+  'img/members/by-ngogo/outdoor-lounge.webp': [940, 560, [360, 540, 720]],
+  'img/members/phantom-grey/ambiiflora-bed1.webp': [1280, 1600, [360, 540, 720, 1080]],
+  'img/members/phantom-grey/ambiiflora-lounge.webp': [1280, 1600, [360, 540, 720, 1080]],
+  'img/members/phantom-grey/meethaq-hotel.webp': [1440, 1000, [360, 540, 720, 1080]],
+  'img/members/shirohige/embellished-set.webp': [768, 1244, [360, 540]],
+  'img/members/shirohige/embroidered-kaftan.webp': [769, 1365, [360, 540]],
+  'img/members/shirohige/lace-gown.webp': [768, 1365, [360, 540]],
+  'img/members/shirohige/print-dress.webp': [768, 1365, [360, 540]],
+  'img/members/shirohige/print-fitting.webp': [768, 1180, [360, 540]],
+  'img/members/shirohige/rust-gown.webp': [768, 1365, [360, 540]],
+  'img/members/studio-ator/bedroom.webp': [1200, 1600, [360, 540, 720, 1080]],
+  'img/members/studio-ator/dining-room.webp': [1600, 902, [360, 540, 720, 1080]],
+  'img/members/studio-ator/kitchen.webp': [900, 506, [360, 540, 720]],
+  'img/members/studio-ator/living-room.webp': [1600, 844, [360, 540, 720, 1080]],
+  'img/members/studio-ator/staircase.webp': [1200, 1200, [360, 540, 720, 1080]],
+  'img/members/studio-ator/vanity.webp': [1600, 1600, [360, 540, 720, 1080]],
+};
+// srcset and sizes, so each screen downloads a photo no bigger than it needs (about twice its displayed size is enough, even on 3x phones). Same rule as fit() in build.py.
+// phone / wide: how wide the box is on phones and on larger screens. ratio: box width / height.
+DD.fit = (src, phone, wide, ratio) => {
+  if (!DD.IMAGES[src]) return '';
+  const [w, h, widths] = DD.IMAGES[src], m = Math.max(1, w / h / ratio);
+  const urls = [...widths.map(n => `${src.replace('img/', `img/sized/${n}/`)} ${n}w`), `${src} ${w}w`];
+  return ` srcset="${urls.join(', ')}" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(${phone} * ${(m * .6).toFixed(2)}), (max-width: 760px) calc(${phone} * ${m.toFixed(2)}), calc(${wide} * ${m.toFixed(2)})"`;
+};
 // Picture for a member: their logo if we have one, otherwise a pattern placeholder.
 DD.pic = (s, shape) => s.logo
   ? `<div class="art ${shape} logo-tile${s.logoWide ? ' logo-wide' : ''}" style="background:${DD.esc(s.logoBg || '#fff')}"><img src="${DD.esc(s.logo)}" alt="${DD.esc(s.name)} logo" loading="lazy"></div>`
@@ -108,7 +146,7 @@ DD.pic = (s, shape) => s.logo
 DD.cover = s => { const d = DD.DETAILS[s.slug] || {}; return d.cover || (d.gallery && d.gallery[0] && d.gallery[0][0]) || ''; };
 // A project photo with the member's logo as a small corner badge (falls back to the logo tile)
 DD.coverPic = s => DD.cover(s)
-  ? `<div class="art square cover-tile"><img src="${DD.esc(DD.cover(s))}" alt="" loading="lazy">${s.logo ? `<span class="logo-badge${s.logoWide ? ' logo-badge-wide' : ''}" style="background:${DD.esc(s.logoBg || '#fff')}"><img src="${DD.esc(s.logo)}" alt="" loading="lazy"></span>` : ''}</div>`
+  ? `<div class="art square cover-tile"><img src="${DD.esc(DD.cover(s))}"${DD.fit(DD.cover(s), '84vw', 'clamp(310px, 29vw, 402px)', 4 / 3)} alt="" loading="lazy">${s.logo ? `<span class="logo-badge${s.logoWide ? ' logo-badge-wide' : ''}" style="background:${DD.esc(s.logoBg || '#fff')}"><img src="${DD.esc(s.logo)}" alt="" loading="lazy"></span>` : ''}</div>`
   : DD.pic(s, 'square');
 // DD.card(s) shows the logo; DD.card(s, true) shows a project photo with a logo badge.
 DD.card = (s, withCover) => `

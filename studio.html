@@ -30,8 +30,13 @@
 <!-- meta:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Cardo:ital@0;1&amp;family=Fira+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&amp;text=AD&amp;display=swap" rel="stylesheet">
+<!-- fonts:start -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Cardo:ital@0;1&amp;family=Fira+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Cardo:ital@0;1&amp;family=Fira+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&amp;text=AD&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&amp;text=AD&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Cardo:ital@0;1&amp;family=Fira+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,700&amp;text=AD&amp;display=swap"></noscript>
+<!-- fonts:end -->
 <link rel="stylesheet" href="styles.css?v=98de6de6">
 <link rel="stylesheet" href="catalogue.css?v=fd20e9a6">
 </head>
@@ -41,7 +46,7 @@
 <div class="topbar"><div class="wrap"><span>Launching in 2027 · Abuja</span><span aria-hidden="true">9.07° N, 7.39° E</span></div></div>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="ADD, Abuja Design District, home"><img src="img/add-logo.webp" alt="" width="120" height="64"></a>
+    <a class="logo" href="index.html" aria-label="ADD, Abuja Design District, home"><img src="img/add-logo.webp" srcset="img/sized/360/add-logo.webp 360w, img/sized/540/add-logo.webp 540w, img/add-logo.webp 712w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(180px * 0.6), (max-width: 760px) calc(180px * 1.0), calc(180px * 1.0)" data-fit="180px|180px|1.87" alt="" width="120" height="64"></a>
     <nav class="main" id="nav" aria-label="Main">
       <ul class="nav-list">
         <li class="nav-group is-current"><button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-members">Members</button><div class="nav-menu" id="menu-members"><ul><li><a href="directory.html" aria-current="page"><b>Directory</b><span>Find members across the seven pillars</span></a></li><li><a href="projects.html"><b>Projects</b><span>Work by ADD members</span></a></li><li><a href="abuja.html"><b>The District</b><span>Abuja and what's coming to the District</span></a></li><li><a href="membership.html"><b>Membership</b><span>Tiers and how to join</span></a></li></ul></div></li>
@@ -84,7 +89,7 @@
   <div class="wrap">
     <div class="foot-grid no-follow">
       <div class="foot-about">
-        <a class="logo foot-logo" href="index.html" aria-label="ADD, Abuja Design District, home"><img src="img/add-logo.webp" alt="" width="180" height="96"></a>
+        <a class="logo foot-logo" href="index.html" aria-label="ADD, Abuja Design District, home"><img src="img/add-logo.webp" srcset="img/sized/360/add-logo.webp 360w, img/sized/540/add-logo.webp 540w, img/add-logo.webp 712w" sizes="(max-width: 760px) and (min-resolution: 2.5dppx) calc(180px * 0.6), (max-width: 760px) calc(180px * 1.0), calc(180px * 1.0)" data-fit="180px|180px|1.87" alt="" width="180" height="96"></a>
         <p class="lede foot-lede">ADD brings together architecture, interiors, art, fashion and product design to showcase Nigerian creativity, support collaboration and connect creative businesses with opportunities.</p>
       </div>
       <div class="foot-explore"><h2 class="foot-h">Explore</h2><ul><li><a href="directory.html">Directory</a></li><li><a href="projects.html">Projects</a></li><li><a href="abuja.html">The District</a></li><li><a href="programmes.html">Programmes</a></li><li><a href="events.html">Events</a></li><li><a href="about.html">About</a></li></ul></div>
@@ -98,9 +103,9 @@
   </div>
 </footer>
 
-<script src="site.js?v=4dac4232"></script>
+<script src="site.js?v=28ee2672"></script>
 
-<script src="studios.js?v=709867f4"></script>
+<script src="studios.js?v=8a4ec7e0"></script>
 <script>
 
   const e = DD.esc, main = document.getElementById('profile');
@@ -148,9 +153,9 @@
       }
       return best;
     };
-    const shot = x => `
+    const shot = (x, c) => `
             <figure class="wall-item wg-${x.shape}" style="order:${x.i}" data-cursor>
-              <a class="wall-img" href="${e(x.src)}" target="_blank" rel="noopener"><img src="${e(x.src)}" alt="${e(x.cap)} by ${e(s.name)}" loading="lazy"></a>
+              <a class="wall-img" href="${e(x.src)}" target="_blank" rel="noopener"><img src="${e(x.src)}"${upright ? DD.fit(x.src, '46vw', 'min(29.2vw, 396px)', .8) : DD.fit(x.src, '92vw', c ? 'min(37.5vw, 510px)' : 'min(52.5vw, 715px)', 1 / ratio[x.shape])} alt="${e(x.cap)} by ${e(s.name)}" loading="lazy"></a>
               <figcaption class="wall-cap"><span class="wall-meta" aria-hidden="true"></span><span class="wg-title">${e(x.cap)}</span></figcaption>
             </figure>`;
 
@@ -177,7 +182,7 @@
             ${d.article ? `<a class="btn" href="${e(d.article)}">Read our feature</a>` : ''}
           </div>
         </div>
-        <figure class="ph-arch"><div class="ph-portal" data-pillar="${s.cat}">${cover ? `<img src="${e(cover)}" alt="Work by ${e(s.name)}">` : DD.pic(s, 'square')}</div>
+        <figure class="ph-arch"><div class="ph-portal" data-pillar="${s.cat}">${cover ? `<img src="${e(cover)}"${DD.fit(cover, 'min(72vw, 270px)', '330px', .8)} fetchpriority="high" alt="Work by ${e(s.name)}">` : DD.pic(s, 'square')}</div>
           ${cover && s.logo ? `<span class="monogram${s.logoWide ? ' is-wide' : ''}" style="background:${e(s.logoBg || '#fff')}"><img src="${e(s.logo)}" alt="${e(s.name)} logo"></span>` : ''}</figure></div>
       </section>
 
@@ -198,7 +203,7 @@
       <section class="section member-gallery">
         <div class="wrap">
           <div class="section-head"><h2>Selected <em>work</em></h2></div>
-          <div class="hang${upright ? ' hang-upright' : ''}" data-pillar="${s.cat}">${columns().map(col => `<div class="hang-col">${col.map(shot).join('')}</div>`).join('')}</div>
+          <div class="hang${upright ? ' hang-upright' : ''}" data-pillar="${s.cat}">${columns().map((col, c) => `<div class="hang-col">${col.map(x => shot(x, c)).join('')}</div>`).join('')}</div>
         </div>
       </section>` : ''}
 

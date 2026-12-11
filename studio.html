@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Cardo:ital@0;1&amp;family=Fira+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=5e19cb07">
-<link rel="stylesheet" href="catalogue.css?v=983e5ad3">
+<link rel="stylesheet" href="catalogue.css?v=3b1d6625">
 </head>
 <body class="ed inner">
 
@@ -95,7 +95,7 @@
 
 <script src="site.js?v=4dac4232"></script>
 
-<script src="studios.js?v=a0bb8c1e"></script>
+<script src="studios.js?v=709867f4"></script>
 <script>
 
   const e = DD.esc, main = document.getElementById('profile');
@@ -125,15 +125,12 @@
       s.tier && ['Membership', DD.TIERS[s.tier]],
       d.founded && ['Founded', e(d.founded)],
       d.team && ['Team', e(d.team)],
-      (d.website || d.instagram) && ['Website / social', [
-        d.website && `<a href="${e(d.website)}" target="_blank" rel="noopener">${e(d.website.replace(/^https?:\/\/(www\.)?|\/$/g, ''))} ↗</a>`,
-        d.instagram && `<a href="https://instagram.com/${e(d.instagram)}" target="_blank" rel="noopener">@${e(d.instagram)} ↗</a>`
-      ].filter(Boolean).join('')],
+      d.website && ['Website', `<a href="${e(d.website)}" target="_blank" rel="noopener">${e(d.website.replace(/^https?:\/\/(www\.)?|\/$/g, ''))} ↗</a>`],
     ].filter(Boolean);
 
     // Selected work hangs in two uneven columns. Each photo goes to whichever side keeps the two closest in height.
     // Fashion photos are all upright, so they hang in three staggered columns instead.
-    const shots = (d.gallery || []).map(([src, cap, post, shape], i) => ({ src, cap, post, shape: shape || 'tall', i }));
+    const shots = (d.gallery || []).map(([src, cap, shape], i) => ({ src, cap, shape: shape || 'tall', i }));
     const upright = d.galleryShape === 'portrait';
     const ratio = { tall: 1.25, square: 1, wide: 2 / 3 }, widths = [7, 5];
     const columns = () => {
@@ -148,7 +145,7 @@
     };
     const shot = x => `
             <figure class="wall-item wg-${x.shape}" style="order:${x.i}" data-cursor>
-              <a class="wall-img" href="${x.post ? 'https://www.instagram.com/p/' + e(x.post) + '/' : e(x.src)}" target="_blank" rel="noopener"><img src="${e(x.src)}" alt="${e(x.cap)} by ${e(s.name)}" loading="lazy"></a>
+              <a class="wall-img" href="${e(x.src)}" target="_blank" rel="noopener"><img src="${e(x.src)}" alt="${e(x.cap)} by ${e(s.name)}" loading="lazy"></a>
               <figcaption class="wall-cap"><span class="wall-meta" aria-hidden="true"></span><span class="wg-title">${e(x.cap)}</span></figcaption>
             </figure>`;
 
@@ -172,7 +169,6 @@
           <div class="profile-actions">
             <a class="btn solid" href="#contact">Send an enquiry</a>
             <a class="btn wa" data-wa ${d.whatsapp ? `data-wa-number="${e(d.whatsapp)}"` : ''} data-wa-text="${e(waText)}">WhatsApp</a>
-            ${d.instagram ? `<a class="btn" href="https://instagram.com/${e(d.instagram)}" rel="noopener" target="_blank">Instagram ↗</a>` : ''}
             ${d.article ? `<a class="btn" href="${e(d.article)}">Read our feature</a>` : ''}
           </div>
         </div>
@@ -188,7 +184,7 @@
         <div class="wrap split">
           <div class="split-tag"><span class="split-n" aria-hidden="true"></span><h2 class="eyebrow">About the studio</h2></div>
           <div class="split-body statement">
-            ${about.length ? about.map(p => `<p>${e(p)}</p>`).join('') : `<p>To work with ${e(s.name)}, send an enquiry below and ADD will pass it on${d.instagram ? `, or see more of their work on <a href="https://www.instagram.com/${e(d.instagram)}/" target="_blank" rel="noopener">Instagram</a>` : ''}.</p>`}
+            ${about.length ? about.map(p => `<p>${e(p)}</p>`).join('') : `<p>To work with ${e(s.name)}, send an enquiry below and ADD will pass it on.</p>`}
           </div>
         </div>
       </section>
@@ -196,7 +192,7 @@
       ${shots.length ? `
       <section class="section member-gallery">
         <div class="wrap">
-          <div class="section-head"><h2>Selected <em>work</em></h2>${d.instagram ? `<a href="https://instagram.com/${e(d.instagram)}" rel="noopener" target="_blank">More on Instagram ↗</a>` : ''}</div>
+          <div class="section-head"><h2>Selected <em>work</em></h2></div>
           <div class="hang${upright ? ' hang-upright' : ''}" data-pillar="${s.cat}">${columns().map(col => `<div class="hang-col">${col.map(shot).join('')}</div>`).join('')}</div>
         </div>
       </section>` : ''}

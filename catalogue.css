@@ -345,10 +345,11 @@
 .mn-label { color: var(--ink); text-transform: uppercase; letter-spacing: .04em; }
 
 /* ---------- Forms on cream: hairline fields, mono labels ---------- */
-.ed .enquiry { --f-line: rgba(62, 42, 28, .5); gap: 28px 28px; }
+.ed .enquiry { --f-line: rgba(62, 42, 28, .5); gap: 28px 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); scroll-margin-top: 110px; }
+@media (max-width: 600px) { .ed .enquiry { grid-template-columns: minmax(0, 1fr); } }
 .ed .enquiry label { font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--ink); align-content: start; }
 /* "Phone (optional)" stays on one line, so fields side by side line up */
-.ed .enquiry label:has(> small) { grid-template-columns: max-content 1fr; column-gap: 8px; align-items: baseline; }
+.ed .enquiry label:has(> small) { grid-template-columns: fit-content(calc(100% - 92px)) 1fr; column-gap: 8px; align-items: baseline; }
 .ed .enquiry label:has(> small) > :not(small) { grid-column: 1 / -1; }
 .ed .enquiry label small { font: 400 12px var(--mono); color: var(--muted); }
 .ed .enquiry :is(input:not([type="checkbox"]), select, textarea) { width: 100%; min-height: 52px; padding: 12px 0; font: 400 18px/1.45 var(--sans); border: 0; border-bottom: 1px solid var(--f-line); transition: border-color .25s, box-shadow .25s; }

@@ -335,6 +335,9 @@
 .profile-crumbs a > span { margin-right: 8px; }
 .profile-crumbs a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .profile-crumbs > span:nth-child(2)::before { content: ""; display: inline-block; width: 22px; height: 5px; margin-right: 10px; vertical-align: 1px; background: var(--accent); }
+/* Phones and tablets: "All members" takes its own line, so no dot is left hanging where the line wraps */
+@media (max-width: 1000px) { .profile-crumbs > a { flex-basis: 100%; } .profile-crumbs > a::after { display: none; } }
+@media (max-width: 389px) { .profile-crumbs > span { flex-basis: 100%; } .profile-crumbs > span::after { display: none; } }
 .profile-role { margin-bottom: 18px; font-family: var(--editorial); font-style: italic; font-size: clamp(25px, 2.5vw, 38px); line-height: 1.15; letter-spacing: -.025em; color: var(--usuma); }
 .fact-strip { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--hair); }
 .fact-strip > div { flex: 1 1 0; min-width: 150px; padding: 22px clamp(14px, 1.6vw, 24px) 24px; border-left: 1px solid var(--hair); }

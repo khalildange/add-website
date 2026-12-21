@@ -239,6 +239,8 @@ window.EVENTS = [
           const r = await fetch(SITE.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
           if (!r.ok) throw new Error(r.status);
           form.reset(); steps?.reset();
+          // Back on step 1 the row with the submit button is hidden, so the thank-you line moves out from it
+          if (steps && status) form.querySelector('.form-foot').after(status);
           form.classList.add('is-sent');
           say(form.dataset.success || 'Thank you. Your message has been sent.', true);
           status?.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });

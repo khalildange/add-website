@@ -674,6 +674,7 @@ nav.main a::after { display: none; }
 .step-bar li.done { border-top-color: var(--clay); }
 .step-bar li.done span { background: var(--clay-text); color: var(--paper); }
 .step-nav { display: flex; justify-content: space-between; gap: 12px; }
+.enquiry > [data-status] { grid-column: 1 / -1; }
 .step-nav [data-back][hidden] + [data-next] { margin-left: auto; }
 .enquiry input, .enquiry select, .enquiry textarea { min-height: 44px; }
 .enquiry textarea { min-height: 0; }

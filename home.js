@@ -38,7 +38,15 @@
   const select = b => {
     section.dataset.pillar = b.dataset.pillar; // colours the section with the pillar's accent
     btns.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    // Phones: bring the chosen tab to the middle of the row
+    const r = b.getBoundingClientRect(), t = tabs.getBoundingClientRect();
+    tabs.scrollBy({ left: r.left - t.left - (t.width - r.width) / 2, behavior: reduce ? 'auto' : 'smooth' });
   };
+  // The fade on the right of the row goes once the last tab is in view
+  const tabsEnd = () => tabs.classList.toggle('at-end', tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 8);
+  tabs.addEventListener('scroll', tabsEnd, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(tabsEnd).observe(tabs);
+  tabsEnd();
   // ---- Member cards: a swipeable row with dots and arrows. It stays on the first card until the visitor moves it ----
   // The controls live in the intro: at its foot on wide screens, in one row beside or under the copy on small ones.
   document.querySelectorAll('.pp-members').forEach(t => {

@@ -276,8 +276,8 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
   .article-body aside { position: static; }
   .credits .wrap { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 767px) { .topbar span:last-child { display: none; } .topbar .wrap { white-space: nowrap; } }
 @media (max-width: 600px) {
-  .topbar span:last-child { display: none; }
   .cards { grid-template-columns: 1fr; }
   .directory { grid-template-columns: 1fr; }
   .directory a { min-height: 0; gap: 16px; }
@@ -2164,7 +2164,7 @@ header.site.is-scrolled { box-shadow: 0 8px 24px -18px rgba(26, 26, 24, .35); }
   --card-shadow: 0 18px 34px -22px rgba(62, 42, 28, .38);
 
   /* Two typefaces: Anton for headlines (sentence case, as written), Fira Sans for the rest */
-  --poster: "Anton", "Arial Narrow", Impact, sans-serif;
+  --poster: "Anton", "Arial Narrow", Impact, "Anton Stand-in", sans-serif;
   --display: "Fira Sans", system-ui, sans-serif;
   --sans: "Fira Sans", system-ui, sans-serif;
   --serif: "Fira Sans", system-ui, sans-serif;

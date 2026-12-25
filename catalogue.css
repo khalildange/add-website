@@ -6,9 +6,17 @@
    ========================================================================== */
 @property --accent { syntax: "<color>"; inherits: true; initial-value: #1c6045; }
 
+/* Stand-ins shown while Anton and Cardo download: fonts already on the visitor's device, scaled to the same
+   width, so headlines never run off the screen on a slow connection. */
+@font-face { font-family: "Cardo Stand-in"; font-style: italic; src: local("Georgia Italic"), local("Georgia-Italic"); size-adjust: 84%; }
+@font-face { font-family: "Cardo Stand-in"; font-style: normal; src: local("Georgia"); size-adjust: 96%; }
+@font-face { font-family: "Cardo Stand-in Android"; font-style: italic; src: local("Noto Serif Italic"), local("NotoSerif-Italic"); size-adjust: 78%; }
+@font-face { font-family: "Cardo Stand-in Android"; font-style: normal; src: local("Noto Serif"), local("NotoSerif"); size-adjust: 85%; }
+@font-face { font-family: "Anton Stand-in"; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto"); size-adjust: 90%; }
+
 :root {
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --editorial: "Cardo", Georgia, "Times New Roman", serif;
+  --editorial: "Cardo", "Cardo Stand-in", "Cardo Stand-in Android", Georgia, "Times New Roman", serif;
   /* One token per pillar, matching the loops of the logo */
   --pillar-architecture: var(--usuma);
   --pillar-interiors: var(--kola);
@@ -105,6 +113,14 @@
   .ed .news-band .nf-row input { flex-basis: 100%; padding-right: 0; }
   .ed .news-band .nf-row button { min-height: 48px; padding-left: 0; border-bottom: 0 !important; }
 }
+/* Phones: Subscribe is a full-width button under the email field; an error stays next to its field */
+@media (max-width: 767px) {
+  .ed .news-band .nf-row input { flex-basis: 100%; padding-right: 0; }
+  .ed .news-band .nf-row .field-error { order: 1; }
+  .ed .news-band .nf-row button { order: 2; flex: 1 0 100%; min-height: 54px; margin-top: 16px; padding: 0 24px; border: 0 !important; border-radius: 2px; background: var(--brass-light); color: var(--obsidian) !important; font-weight: 500; text-align: center; }
+  .ed .news-band .nf-row button:is(:hover, :focus-visible) { color: var(--obsidian) !important; }
+  @media (hover: hover) { .ed .news-band .nf-row button:hover { background: var(--harmattan); } }
+}
 
 /* ---------- Tick box: drawn to match, on dark and light forms alike ---------- */
 .ed { --cb-line: rgba(62, 42, 28, .7); --cb-on: var(--kola); --cb-hover: var(--kola); --cb-tick: var(--brass-light); --cb-err: #a3261b; }
@@ -196,7 +212,11 @@
 
 /* ---------- Menu panel (1024px and under) ---------- */
 @media (max-width: 1024px) {
-  .ed nav.main { padding-top: 12px; background: var(--harmattan); }
+  /* The panel slides in from the right. It is clipped, not parked off screen, so it never widens the page */
+  .ed nav.main { padding-top: 12px; padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); background: var(--harmattan); overscroll-behavior: contain; overflow-x: hidden; opacity: 1; transform: none; clip-path: inset(0 0 0 100%); transition: clip-path .35s var(--ease-out), visibility 0s .35s; }
+  .ed nav.main > * { transform: translateX(64px); transition: transform .35s var(--ease-out); }
+  .ed nav.main.open { clip-path: inset(0); transition: clip-path .35s var(--ease-out), visibility 0s; }
+  .ed nav.main.open > * { transform: none; }
   .ed .nav-list > li { border-color: var(--hair); }
   .ed nav.main :is(.nav-link, .nav-trigger) { min-height: 68px; padding: 16px 4px 16px 0; }
   .ed .nav-menu { padding: 0 0 16px; background: none; border: 0; border-radius: 0; }

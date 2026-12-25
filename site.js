@@ -78,6 +78,7 @@ window.EVENTS = [
     nav.classList.toggle('open', open);
     document.documentElement.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', open);
+    $$('main, footer.site').forEach(el => { el.inert = open; });
     toggle.querySelector('.menu-label').textContent = open ? 'Close' : 'Menu';
     if (open) setTimeout(() => nav.querySelector('a, button')?.focus(), 0);
   };
